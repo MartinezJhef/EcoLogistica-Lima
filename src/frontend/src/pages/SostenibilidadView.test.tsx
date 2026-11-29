@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { vi, beforeEach, test, expect } from 'vitest';
 import { SostenibilidadView } from './SostenibilidadView';
 import { api } from '../services/api';
@@ -16,6 +16,41 @@ test('loads dashboard, units and historical comparison', async () => {
   expect(await screen.findByText('100 km')).toBeInTheDocument();
   expect(screen.getByText('45 kg CO₂')).toBeInTheDocument();
   expect(screen.getByText('Variación: 0 %')).toBeInTheDocument();
+});
+
+test('pauses periodic changes, permits manual refresh and resumes polling',async()=>{
+  vi.useFakeTimers();
+  try {
+    await act(async()=>{render(<SostenibilidadView/>);});
+    expect(screen.getByText('100 km')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button',{name:'Pausar actualización automática'}));
+    vi.mocked(api.get).mockClear();
+    await act(async()=>{await vi.advanceTimersByTimeAsync(45000);});
+    expect(api.get).not.toHaveBeenCalled();
+    await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Actualizar indicadores'}));});
+    expect(api.get).toHaveBeenCalledWith('/analitica/resumen',expect.anything());
+    vi.mocked(api.get).mockClear();
+    fireEvent.click(screen.getByRole('button',{name:'Reanudar actualización automática'}));
+    await act(async()=>{await vi.advanceTimersByTimeAsync(15000);});
+    expect(api.get).toHaveBeenCalledTimes(2);
+  } finally {vi.useRealTimers();}
+});
+
+test('ignores a polling response that arrives after updates were paused',async()=>{
+  vi.useFakeTimers();
+  let slow=false;let complete:((value:any)=>void)|undefined;
+  vi.mocked(api.get).mockImplementation(path=>{
+    if(path==='/analitica/resumen' && slow)return new Promise(resolve=>{complete=resolve;});
+    return Promise.resolve({status:200,data:path.includes('configuracion')?config:path==='/reportes'?[]:summary}) as any;
+  });
+  try {
+    await act(async()=>{render(<SostenibilidadView/>);});slow=true;
+    await act(async()=>{await vi.advanceTimersByTimeAsync(15000);});
+    expect(complete).toBeDefined();
+    fireEvent.click(screen.getByRole('button',{name:'Pausar actualización automática'}));
+    await act(async()=>{complete!({status:200,data:{...summary,totales:{...summary.totales,distancia_km:999}}});});
+    expect(screen.getByText('100 km')).toBeInTheDocument();expect(screen.queryByText('999 km')).not.toBeInTheDocument();
+  } finally {vi.useRealTimers();}
 });
 
 test.each([[75.5, 'Ahorro monetario: S/ 75.50'], [-25, 'Incremento de costo: S/ 25.00'], [null, 'Ahorro monetario: no disponible']])('shows signed monetary comparison without inventing savings (%s)', async (value, label) => {

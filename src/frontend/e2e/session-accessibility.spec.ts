@@ -2,6 +2,30 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { setupAudit } from './audit-fixtures';
 
+test('sostenibilidad: pausa los cambios automáticos, permite consulta manual y reanuda con teclado',async({page},info)=>{
+  await setupAudit(page,'ADMIN');await page.clock.install();let reads=0;
+  await page.route('**/api/v1/analitica/resumen**',route=>{
+    reads++;
+    return route.fulfill({json:{desde:'2026-11-29',hasta:'2026-11-29',totales:{rutas:1,distancia_km:100,co2_kg:45,costo_pen:200,consumo_gal:10,energia_kwh:0,parametros_incompletos:0},variacion_porcentaje:{co2_kg:0},estados:{COMPLETADA:1},ahorro_co2_kg:0,ahorro_monetario_pen:25,metodologia:'Datos de prueba'}});
+  });
+  await page.goto('/sostenibilidad');await expect(page.getByText('100 km',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Pausar actualización automática',exact:true}).focus();await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('Actualización automática pausada');
+  const beforePause=reads;await page.clock.runFor(45000);expect(reads).toBe(beforePause);
+  await page.getByRole('button',{name:'Actualizar indicadores',exact:true}).click();
+  await expect.poll(()=>reads).toBe(beforePause+1);
+  await expect(page.getByRole('button',{name:'Actualizar indicadores',exact:true})).toBeEnabled();
+  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(axe.violations).toEqual([]);
+  await page.setViewportSize({width:320,height:800});
+  const resume=page.getByRole('button',{name:'Reanudar actualización automática',exact:true});
+  await resume.focus();
+  expect(await resume.evaluate(node=>{const r=node.getBoundingClientRect();return r.left>=0 && r.right<=innerWidth+1;})).toBe(true);
+  await info.attach('sostenibilidad-pausada',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await page.keyboard.press('Enter');await page.clock.runFor(16000);
+  await expect.poll(()=>reads).toBe(beforePause+2);
+  await expect(page.getByRole('status')).toHaveText('Actualización cada 15 s');
+});
+
 test('inicio de sesión: caída del servidor, aviso accesible y recuperación sin perder datos',async({page},info)=>{
   await setupAudit(page,'');let healthChecks=0,logins=0,serverAvailable=false;
   await page.route('**/api/v1/health',route=>{healthChecks++;return route.fulfill({status:serverAvailable?200:503,json:{status:serverAvailable?'ONLINE':'UNAVAILABLE'}});});

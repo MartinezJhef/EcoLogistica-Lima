@@ -1,0 +1,35 @@
+{
+  "type": "REAL_CONTROLLED_PAUSE_UPDATE_TESTS",
+  "date": "2026-11-29",
+  "unit_tests_passed": 248,
+  "coverage": {
+    "statements_percent": 81.01,
+    "lines_percent": 83.12
+  },
+  "browser_stats": {
+    "startTime": "2026-11-29T20:18:40.484Z",
+    "duration": 11124.512,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "scope": "Three-browser keyboard pause, 45 seconds without periodic requests, manual refresh, resume, 320px pause control and zero axe violations in the tested paused dashboard. Synthetic API data, real rendered application. Two additional unit regressions cover pause/manual/resume and late polling response exclusion.",
+  "cases": [
+    {
+      "case": "sostenibilidad: pausa los cambios autom\u00e1ticos, permite consulta manual y reanuda con teclado",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "case": "sostenibilidad: pausa los cambios autom\u00e1ticos, permite consulta manual y reanuda con teclado",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "case": "sostenibilidad: pausa los cambios autom\u00e1ticos, permite consulta manual y reanuda con teclado",
+      "browser": "webkit",
+      "status": "passed"
+    }
+  ]
+}

@@ -27,6 +27,18 @@ La prueba inicial de recuperación asumía una única comprobación al montar la
 
 ## Alcance de la publicación
 
+### Hallazgo de revisión manual: actualización automática de Sostenibilidad
+
+El panel actualizaba indicadores e historial cada quince segundos sin un control para pausar. Se añadió pausa y reanudación con teclado, un estado textual anunciado y la consulta manual independiente. Al pausar, se detiene el intervalo y se descartan los resultados de una consulta automática que ya estuviera en curso. Cambiar de periodo o pulsar «Actualizar indicadores» sigue siendo una acción explícita del usuario y no reanuda el intervalo.
+
+Esta corrección se relaciona con el control del contenido que se actualiza automáticamente en el [criterio 2.2.2 de WCAG 2.1 del W3C](https://www.w3.org/TR/WCAG21/#pause-stop-hide). Es una corrección de ese comportamiento, no una certificación de conformidad integral.
+
+La versión con ambas correcciones aprobó **248 pruebas unitarias**, con **81,01 % de sentencias y 83,12 % de líneas**. Además pasaron **3/3 recorridos** específicos de pausa en Chromium, Firefox y WebKit: 45 segundos sin consultas periódicas tras pausar, actualización manual disponible, reanudación con teclado, control visible a 320 px y auditoría axe del estado pausado sin violaciones detectadas. Las pruebas unitarias comprueban también que una respuesta tardía no altere el panel pausado. TypeScript, Vite y precompresión aprobaron.
+
+[Resultados de pausa](../evidencias/validacion-pausa-sostenibilidad-29nov.json) · [Pruebas unitarias de Sostenibilidad](../../../src/frontend/src/pages/SostenibilidadView.test.tsx).
+
+![Sostenibilidad con actualización pausada a 320 px](../evidencias/sostenibilidad-pausada-29nov.png)
+
 Los cambios se publican con los controles existentes de construcción, cobertura, seguridad, navegadores, integración, Android, rendimiento y despliegue. Este resultado local no se presenta por sí solo como despliegue terminado. La evidencia de CI y la comprobación del sitio público se incorporan después de observar sus resultados.
 
 Las encuestas siguen siendo cinco casos simulados permitidos, según la confirmación del usuario. ANA-26 y las limitaciones de observación mensual mantienen su estado hasta acreditarlas; esta mejora del acceso no se presenta como certificación integral WCAG.

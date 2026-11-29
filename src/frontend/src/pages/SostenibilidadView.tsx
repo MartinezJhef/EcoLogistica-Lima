@@ -18,16 +18,17 @@ export function SostenibilidadView() {
   const [proposal, setProposal] = useState<{ arboles: number; creditos: number; aviso: string; proyectos: { nombre: string; arboles: number; porcentaje: number }[] } | null>(null);
   const [error, setError] = useState(''), [notice, setNotice] = useState(''), [busy, setBusy] = useState(false);
   const [updated, setUpdated] = useState('');
+  const [automaticUpdates, setAutomaticUpdates] = useState(true);
   const [source, setSource] = useState(''), [validFrom, setValidFrom] = useState(today);
   const [diesel, setDiesel] = useState(''), [gnv, setGnv] = useState(''), [hybrid, setHybrid] = useState('');
   const [kwh, setKwh] = useState(''), [electric, setElectric] = useState('');
   const [treeFactor, setTreeFactor] = useState(''), [years, setYears] = useState(''), [credit, setCredit] = useState('1000');
   const [projectNames, setProjectNames] = useState('');
   const admin = AuthService.getUser()?.rol === 'ADMIN';
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (stillActive:()=>boolean=()=>true) => {
     const [result, exports] = await Promise.all([
       api.get<Summary>('/analitica/resumen', { params: { desde, hasta } }), api.get<Job[]>('/reportes')]);
-    setSummary(result.data); setJobs(exports.data); setUpdated(new Date().toLocaleTimeString('es-PE'));
+    if(stillActive()) { setSummary(result.data); setJobs(exports.data); setUpdated(new Date().toLocaleTimeString('es-PE')); }
   }, [desde, hasta]);
   useEffect(() => {
     let active = true;
@@ -43,10 +44,17 @@ export function SostenibilidadView() {
   }, []);
   useEffect(() => {
     let active = true;
-    const load = () => { if (desde && hasta && desde <= hasta) refresh().then(() => active && setError('')).catch(e => active && setError(message(e))); };
-    load(); const timer = window.setInterval(load, 15000);
-    return () => { active = false; window.clearInterval(timer); };
+    if (desde && hasta && desde <= hasta) refresh(()=>active).then(() => active && setError('')).catch(e => active && setError(message(e)));
+    return () => { active = false; };
   }, [refresh, desde, hasta]);
+  useEffect(() => {
+    if(!automaticUpdates || !desde || !hasta || desde>hasta)return;
+    let active=true;
+    const timer=window.setInterval(()=>{
+      void refresh(()=>active).then(()=>active && setError('')).catch(e=>active && setError(message(e)));
+    },15000);
+    return ()=>{active=false;window.clearInterval(timer);};
+  },[automaticUpdates,refresh,desde,hasta]);
   async function action(operation: () => Promise<void>) {
     setBusy(true); setError(''); setNotice('');
     try { await operation(); } catch (e) { setError(message(e)); } finally { setBusy(false); }
@@ -70,7 +78,10 @@ export function SostenibilidadView() {
   return <section className="sustainability">
     <header className="sus-header">
       <div><div className="sus-eyebrow"><Leaf size={15} aria-hidden="true"/> IMPACTO OPERATIVO</div><h1>Sostenibilidad</h1><p>Tu operación, vista desde su impacto ambiental.</p></div>
-      <span className="sus-live"><span/>Actualización cada 15 s</span>
+      <div style={{display:'flex',gap:8,flexWrap:'wrap',alignItems:'center',minWidth:0,maxWidth:'100%'}}>
+        <span className="sus-live" role="status" style={{whiteSpace:'normal'}}><span/>{automaticUpdates?'Actualización cada 15 s':'Actualización automática pausada'}</span>
+        <button type="button" className="sus-button sus-secondary" style={{whiteSpace:'normal',maxWidth:'100%',minWidth:0}} onClick={()=>setAutomaticUpdates(value=>!value)}>{automaticUpdates?'Pausar actualización automática':'Reanudar actualización automática'}</button>
+      </div>
     </header>
     <form onSubmit={e=>{e.preventDefault();void action(refresh);}} className="sus-filter">
       <div className="sus-filter-title"><CalendarDays size={19} aria-hidden="true"/><div><strong>Periodo de análisis</strong><span>Consulta operaciones completadas</span></div></div>
