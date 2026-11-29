@@ -1,0 +1,130 @@
+{
+  "main": "feeb2b5c28ea2869a4e7b90b722d299836fd6107",
+  "required_workflow_names": [
+    "Sprint 4 CI",
+    "Sprint 4 Tests",
+    "Validaci\u00f3n funcional hasta Sprint 3",
+    "Green IT (auditor\u00eda de rendimiento)",
+    "Deploy production"
+  ],
+  "required_successful": true,
+  "runs": [
+    {
+      "id": 46306473682,
+      "name": "Deploy production",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46306473682",
+      "jobs": [
+        {
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46306045238,
+      "name": "Deploy production",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46306045238",
+      "jobs": [
+        {
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46305999050,
+      "name": "Deploy production",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46305999050",
+      "jobs": []
+    },
+    {
+      "id": 46305946467,
+      "name": "Sprint 4 CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46305946467",
+      "jobs": [
+        {
+          "name": "build",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46305946441,
+      "name": "Green IT (auditor\u00eda de rendimiento)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46305946441",
+      "jobs": [
+        {
+          "name": "Lighthouse CI (presupuesto de rendimiento)",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46305946430,
+      "name": "Sprint 4 Tests",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46305946430",
+      "jobs": [
+        {
+          "name": "acceptance",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        }
+      ]
+    },
+    {
+      "id": 46305946499,
+      "name": "Validaci\u00f3n funcional hasta Sprint 3",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46305946499",
+      "jobs": [
+        {
+          "name": "mobile",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        },
+        {
+          "name": "frontend",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        },
+        {
+          "name": "backend",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        },
+        {
+          "name": "Despliegue y aceptaci\u00f3n en entorno desechable",
+          "status": "completed",
+          "conclusion": "success",
+          "active_steps": []
+        }
+      ]
+    }
+  ],
+  "note": "Both CI and Tests trigger a deployment of the same SHA. At least one deployment is already live; any redundant pending run remains recorded."
+}

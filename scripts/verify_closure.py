@@ -129,7 +129,9 @@ if (CLOSE/'evidencias/validacion-accesibilidad-ampliada-27nov.json').exists():
 if (CLOSE/'evidencias/validacion-cierre-28nov.json').exists():
     release=json.loads((CLOSE/'evidencias/validacion-cierre-28nov.json').read_text(encoding='utf-8'))
     report=(CLOSE/'06 Reporte Final del Proyecto V_1_0_0.md').read_text(encoding='utf-8')
-    check(f"Última versión funcional verificada: `{release['main']}`" in report,'El reporte final y la evidencia CI refieren versiones distintas')
+    latest=CLOSE/'evidencias/validacion-conexion-publicada-29nov.json'
+    current=json.loads(latest.read_text(encoding='utf-8')) if latest.exists() else release
+    check(f"Última versión funcional verificada: `{current['main']}`" in report,'El reporte final y la evidencia CI refieren versiones distintas')
     for name in release['required_workflow_names']:
         check(any(r['name']==name and r['status']=='completed' and r['conclusion']=='success' for r in release['runs']),f'Falta aprobación de cierre 28nov: {name}')
     audit=json.loads((CLOSE/'evidencias/auditoria-accesibilidad-sesion-28nov.json').read_text(encoding='utf-8'))
@@ -145,6 +147,14 @@ if (CLOSE/'evidencias/validacion-cierre-28nov.json').exists():
         monitor=json.loads((CLOSE/'evidencias/ejecucion-monitor-resumen-28nov.json').read_text(encoding='utf-8'))
         check(monitor['conclusion']=='success' and len(monitor['sample']['samples'])==2,'Monitor sin ejecución real comprobada')
         check(monitor['summary']['monthly_sla_accredited'] is False,'El resumen declara un SLA sin cobertura mensual')
+if (CLOSE/'evidencias/validacion-conexion-publicada-29nov.json').exists():
+    latest=json.loads((CLOSE/'evidencias/validacion-conexion-publicada-29nov.json').read_text(encoding='utf-8'))
+    for name in latest['required_workflow_names']:
+        check(any(r['name']==name and r['conclusion']=='success' for r in latest['runs']),f'Publicación 29nov sin aprobación: {name}')
+    browser=json.loads((CLOSE/'evidencias/playwright-ci-72-29nov.json').read_text(encoding='utf-8'))
+    check(browser['commit']==latest['main'] and browser['passed']==72 and browser['failed']==0,'Pruebas de la publicación del 29nov inconsistentes')
+    public=json.loads((CLOSE/'evidencias/verificacion-publica-conexion-29nov.json').read_text(encoding='utf-8'))
+    check(public['result']=='PASS' and all(public['checks'].values()),'Publicación 29nov no comprobada en la web')
 tracked=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
 for file in tracked:
     check(not re.search(r'(^|/)(node_modules|\.venv|venv|__pycache__|\.dart_tool)/|\.pyc$',file),f'Residuo rastreado: {file}')

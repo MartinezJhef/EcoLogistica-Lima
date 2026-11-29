@@ -468,12 +468,10 @@ Universidad Continental · 2026
 
 [Review y retrospectiva: ejercicio simulado](docs/03%20Inplementaci%C3%B3n/Sprint%204/09%20Review%20y%20retrospectiva%20simuladas%20V_1_0_0.md). La aplicación dispone de configuración ambiental con valores simulados.
 
-### Evidencias actuales del cierre, 28/11/2026
+### Evidencias actuales del cierre, 29/11/2026
 
-[Lista de preparación de la entrega final](docs/04%20Cierre/anexos/Lista%20de%20entrega%20final.md) · [Estado final de Jira](docs/04%20Cierre/anexos/Estado%20final%20del%20cierre%20Jira.md) · [Validaciones y recopilación de evidencia del 28 de noviembre](docs/04%20Cierre/anexos/Cierre%20de%20validaciones%2028nov.md) · [Entrega y transición](docs/04%20Cierre/anexos/Registro%20de%20entrega%20y%20transicion.md) · [Revisión de la rúbrica](docs/04%20Cierre/anexos/Revision%20de%20la%20rubrica%20final.md).
+[Lista de preparación de la entrega](docs/04%20Cierre/anexos/Lista%20de%20entrega%20final.md) · [Correcciones y verificación del 29 de noviembre](docs/04%20Cierre/anexos/Validacion%20de%20conexion%2029nov.md) · [Revisión de la rúbrica](docs/04%20Cierre/anexos/Revision%20de%20la%20rubrica%20final.md) · [Estado de Jira](docs/04%20Cierre/anexos/Estado%20final%20del%20cierre%20Jira.md).
 
-Sprints **1–4 cerrados**: diez historias (**67 SP**), **99/99 subtareas** y siete épicas en Listo. Jira: **122/123 actividades Listo**; ANA-26 En curso hasta acreditar la revisión integral WCAG. Se aprobaron 236 pruebas unitarias web, 54 casos de accesibilidad/sesión en tres navegadores, 16 árboles nativos y tres comprobaciones adicionales del diálogo móvil con texto ampliado. Se conservan las doce comprobaciones previas de texto en Chromium.
+**248 pruebas unitarias web y 72 pruebas de navegador aprobadas.** CI, integración web/API/PostGIS/Android, Green IT y despliegue verificados. Se conserva el formulario ante fallos de conexión y se permite pausar la actualización automática de Sostenibilidad. El monitor ya registra ejecuciones programadas reales y conserva sus fallos.
 
-Monitoreo horario y resumen de cobertura implementados. Las muestras reales conservan fallos y huecos; no acreditan el SLA mensual ni respuesta universal inferior a 500 ms. Cargas de 150 pedidos/15 vehículos y 1.000 pedidos/50 vehículos verificadas sobre PostGIS con adaptador vial controlado. Gestión y SUS simulados conservan esa identificación (n humano SUS = 0). El video queda fuera de este encargo. No se declara aceptación humana ni cumplimiento global del 100 %.
-
-> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
+Los Sprints 1–4 están cerrados: diez historias, 67 SP y 99 subtareas terminadas. Jira conserva ANA-26 En curso hasta acreditar la revisión integral WCAG. El muestreo no acredita disponibilidad mensual ni respuesta universal inferior a 500 ms. Cinco encuestas SUS simuladas permitidas según confirmación del usuario, media 77,5; horas, costos y mood conservan su identificación simulada. El video lo prepara el equipo por separado. No se declaran aceptación humana ni cumplimiento global del 100 %.

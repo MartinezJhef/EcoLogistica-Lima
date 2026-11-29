@@ -2,6 +2,8 @@
 
 # Lista de preparación de la entrega final
 
+> **Actualización técnica del 29/11/2026.** [248 pruebas unitarias, 72 casos de navegador, correcciones de acceso y pausa del panel; despliegue y monitor comprobados](Validacion%20de%20conexion%2029nov.md). Se conservan los cortes anteriores y sus límites.
+
 **Corte:** 28/11/2026. Lista del material solicitado por la consigna final. «Preparado» significa que el archivo y su contenido están disponibles; no atribuye una nota, certificación o aprobación del docente.
 
 | Material solicitado | Estado | Dónde está y qué contiene |
@@ -14,14 +16,14 @@
 | 06 Reporte final | Preparado | [Reporte 06](../06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md): desempeño predictivo/adaptativo, calidad, fechas, costos, riesgos, éxito y transición. |
 | 07 Lecciones aprendidas | Preparado | [Reporte 07](../07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md): ocho categorías, aprendizajes y acciones con responsables propuestos. |
 | Encuestas | Preparadas como resultados simulados permitidos | [Cinco casos, respuestas, cálculo individual y promedio SUS](../../03%20Implementaci%C3%B3n/Sprint%204/08%20Anexo%20SUS%20simulado%20V_1_0_0.md). Media 77,5; [modalidad confirmada por el usuario](../evidencias/criterio-encuestas-simuladas-28nov.json). |
-| Código, arquitectura y limpieza | Preparados y verificados | [Frontend](../../../src/frontend), [backend](../../../src/backend), [móvil](../../../src/mobile), [.gitignore](../../../.gitignore), [CI y despliegue de referencia](../evidencias/validacion-cierre-28nov.json). |
+| Código, arquitectura y limpieza | Preparados y verificados | [Frontend](../../../src/frontend), [backend](../../../src/backend), [móvil](../../../src/mobile), [.gitignore](../../../.gitignore), [CI y despliegue de referencia](../evidencias/validacion-conexion-publicada-29nov.json). |
 | Trazabilidad y versiones previas | Preparadas | Siete enlaces directos desde el [README](../../../README.md), enlaces de retorno y [matriz de evidencias/versiones](Matriz%20de%20entregables%20y%20evidencias.md). |
 | Sustentación de veinte minutos | Guion preparado; se ejecuta durante la evaluación | [Diez minutos de gestión y diez de demostración](Guia%20de%20sustentacion%20y%20transicion.md). La ejecución futura no se declara realizada. |
 | Video | A cargo del equipo; fuera de este encargo | El usuario lo prepara por separado. Este paquete no lo produce ni acredita su entrega. |
 
 ## Aplicación y evidencia disponible
 
-Sistema: [EcoLogística](https://ecologistica-web.onrender.com). [API y contratos](https://ecologistica-api.onrender.com/docs). Se conserva la [verificación pública de los recursos desplegados y de la base](../evidencias/verificacion-publica-cierre-28nov.json) y la ejecución de [66 pruebas de navegador](../evidencias/playwright-ci-66-28nov.json). Las credenciales no se incluyen en el repositorio ni en el ZIP.
+Sistema: [EcoLogística](https://ecologistica-web.onrender.com). [API y contratos](https://ecologistica-api.onrender.com/docs). Se conserva la [verificación pública de los recursos desplegados y de la base](../evidencias/verificacion-publica-cierre-28nov.json) y la ejecución de [72 pruebas de navegador](../evidencias/playwright-ci-72-29nov.json). Las credenciales no se incluyen en el repositorio ni en el ZIP.
 
 Para la demostración seguir el recorrido del guion: registro del pedido → planificación → asignación al conductor → entrega y regreso → sostenibilidad → solicitud y descarga del PDF. Usar cuentas y permisos habilitados por administración, y un periodo que incluya operaciones registradas. Los factores de CO₂ y costos deben explicarse como estimaciones según la configuración.
 

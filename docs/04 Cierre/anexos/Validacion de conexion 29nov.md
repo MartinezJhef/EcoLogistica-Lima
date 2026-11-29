@@ -39,8 +39,20 @@ La versión con ambas correcciones aprobó **248 pruebas unitarias**, con **81,0
 
 ![Sostenibilidad con actualización pausada a 320 px](../evidencias/sostenibilidad-pausada-29nov.png)
 
-Los cambios se publican con los controles existentes de construcción, cobertura, seguridad, navegadores, integración, Android, rendimiento y despliegue. Este resultado local no se presenta por sí solo como despliegue terminado. La evidencia de CI y la comprobación del sitio público se incorporan después de observar sus resultados.
+**Publicación comprobada:** `feeb2b5c28ea2869a4e7b90b722d299836fd6107`. CI, Tests, Green IT, integración web/API/PostGIS/Android y despliegue terminaron correctamente. La batería de navegador aprobó **72/72** casos: sesenta de accesibilidad, sesión, conexión y pausa, más doce de autenticación y permisos contra el backend y PostGIS desechables. Los controles de cobertura y seguridad se conservaron.
+
+[Ejecuciones y enlaces de CI/despliegue](../evidencias/validacion-conexion-publicada-29nov.json) · [Resultados de 72 casos](../evidencias/playwright-ci-72-29nov.json) · [Comprobación pública](../evidencias/verificacion-publica-conexion-29nov.json).
+
+La web pública y la salud de la API respondieron HTTP 200. Se descargaron los recursos servidos y se comprobaron los mensajes de conexión pendiente, timeout y reintento en el paquete principal, y los controles de pausa/reanudación en el módulo de Sostenibilidad. La comprobación fue de lectura y no creó datos de producción. Es una comprobación puntual posterior al despliegue, no disponibilidad mensual ni una sesión con usuarios humanos.
 
 Las encuestas siguen siendo cinco casos simulados permitidos, según la confirmación del usuario. ANA-26 y las limitaciones de observación mensual mantienen su estado hasta acreditarlas; esta mejora del acceso no se presenta como certificación integral WCAG.
+
+## Continuidad real del monitor
+
+El [seguimiento del 29/11](../evidencias/seguimiento-monitoreo-real-29nov.json) conserva seis ejecuciones del sampler: dos manuales y **cuatro disparadas por `schedule`**. Queda comprobado que el cron sí se ejecutó. Que el workflow termine correctamente significa que guardó muestras, no que todas las peticiones hayan respondido bien: los doce intentos de esos artefactos incluyen cinco timeouts de la API.
+
+El [resumen acumulado y deduplicado](../evidencias/resumen-disponibilidad-real-29nov.json), filtrado a noviembre y 05:00–22:00 de Lima, reúne 128 muestras de web (128 HTTP 200) y 128 de API (123 HTTP 200, cinco fallos). El p95 de todos los intentos de API es 1.251,58 ms, y el máximo 20.104,23 ms. La cobertura es 16/1.020 espacios horarios por destino (1,57 %); incluye el mes completo en el denominador, también las horas futuras. No se consideran las horas sin muestras como disponibles ni como caídas comprobadas.
+
+[Render documenta](https://render.com/docs/free#spinning-down-on-idle) que sus servicios gratuitos pueden detenerse después de quince minutos sin tráfico y tardar alrededor de un minuto en arrancar; también limita las horas gratuitas por workspace. Ese comportamiento puede influir en el primer acceso, pero no se atribuye cada timeout a esa causa sin registros del proveedor. Se mantiene el plan gratuito y no se añade tráfico continuo para ocultar arranques o agotar las horas incluidas. La recuperación de la interfaz resuelve la espera indefinida; el SLA mensual y la respuesta universal inferior a 500 ms siguen sin acreditarse.
 
 [← Volver al README principal](../../../README.md)

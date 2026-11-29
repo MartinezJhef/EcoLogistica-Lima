@@ -82,3 +82,6 @@ print('Evidencias del 28/11 aplicadas; cortes históricos y límites conservados
 if (EV/'criterio-encuestas-simuladas-28nov.json').exists():
     import runpy
     runpy.run_path(str(ROOT/'scripts/apply_survey_delivery_criterion.py'),run_name='__main__')
+if (EV/'validacion-conexion-publicada-29nov.json').exists():
+    import runpy
+    runpy.run_path(str(ROOT/'scripts/finalize_quality_29nov.py'),run_name='__main__')

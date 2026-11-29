@@ -1,0 +1,18 @@
+{
+  "type": "REAL_GITHUB_PLAYWRIGHT_RUN",
+  "commit": "feeb2b5c28ea2869a4e7b90b722d299836fd6107",
+  "source": "https://github.com/MartinezJhef/EcoLogistica-Lima/actions/runs/46305946430",
+  "browsers": [
+    "chromium",
+    "firefox",
+    "webkit"
+  ],
+  "passed": 72,
+  "failed": 0,
+  "composition": {
+    "accessibility_session_connection_and_pause": 60,
+    "authenticated_role_acceptance": 12
+  },
+  "reported_duration": "2.1m",
+  "scope": "Controlled accessibility fixtures plus isolated real PostGIS/API role acceptance; no production writes or human SUS."
+}

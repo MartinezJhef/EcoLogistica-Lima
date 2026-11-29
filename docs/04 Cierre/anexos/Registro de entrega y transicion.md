@@ -2,7 +2,9 @@
 
 # Registro de entrega y transición documental
 
-> **Evidencia adicional del 28/11/2026.** [Resultados actuales de sesión, navegación, interfaz nativa de accesibilidad y disponibilidad](Cierre%20de%20validaciones%2028nov.md). 236 pruebas unitarias web, 54 casos de accesibilidad/sesión, 16 árboles nativos y tres verificaciones móviles adicionales aprobados. Jira ANA-26 sigue En curso; no se acredita conformidad integral WCAG ni SLA mensual. [CI y despliegue verificados](../evidencias/validacion-cierre-28nov.json).
+> **Actualización técnica del 29/11/2026.** [248 pruebas unitarias, 72 casos de navegador, correcciones de acceso y pausa del panel; despliegue y monitor comprobados](Validacion%20de%20conexion%2029nov.md). Se conservan los cortes anteriores y sus límites.
+
+> **Evidencia adicional del 28/11/2026.** [Resultados actuales de sesión, navegación, interfaz nativa de accesibilidad y disponibilidad](Cierre%20de%20validaciones%2028nov.md). 248 pruebas unitarias web, 60 casos de accesibilidad/sesión, 16 árboles nativos y tres verificaciones móviles adicionales aprobados. Jira ANA-26 sigue En curso; no se acredita conformidad integral WCAG ni SLA mensual. [CI y despliegue verificados](../evidencias/validacion-conexion-publicada-29nov.json).
 
 **Proyecto:** EcoLogística Lima · **Fecha:** 27/11/2026 · **Tipo:** registro de preparación y verificación, no acta firmada por terceros.
 
@@ -11,7 +13,7 @@
 | Elemento | Resultado verificable |
 |---|---|
 | Documentos | Siete informes Markdown con nombres requeridos, gráficos, datos y enlaces de retorno. |
-| Estado técnico | Web/API y móvil verificados; CI del commit funcional d2e1683 aprobado y despliegue exitoso; mediciones y límites en el anexo de calidad. |
+| Estado técnico | Web/API y móvil verificados; CI del commit funcional feeb2b5 aprobado y despliegue exitoso; mediciones y límites en el anexo de calidad. |
 | Radiadores | Capturas reales del 27/11 de backlog, Kanban, burnup, burndown y flujo acumulado. |
 | Datos de gestión | Horas, AC, EVM y mood simulados, identificados y reproducibles. |
 | Código y arquitectura | Frontend/backend/móvil separados; stack conciliado con el código. |
