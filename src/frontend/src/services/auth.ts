@@ -1,4 +1,5 @@
 import { Usuario, RolUsuario } from './api';
+import { fetchWithTimeout, withConnectionTimeout } from './connection';
 
 const STORAGE_KEY = 'ecologistica_auth_user';
 
@@ -32,12 +33,12 @@ export const AuthService = {
   },
 
   /**
-   * Prueba latencia en vivo contra Supabase Cloud
+   * Prueba la salud y latencia del backend configurado.
    */
   pingSupabase: async (): Promise<{ ok: boolean; latencyMs: number }> => {
     const start = performance.now();
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'}/health`);
+      const response = await fetchWithTimeout(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'}/health`);
       const end = performance.now();
       return { ok: response.ok, latencyMs: Math.round(end - start) };
     } catch {
@@ -46,15 +47,32 @@ export const AuthService = {
   },
 
   /**
-   * Autenticación contra Supabase Cloud con fallback de catálogo seguro
+   * Autenticación exclusiva contra el servidor, sin reintentos automáticos.
    */
   login: async (email: string, password?: string): Promise<Usuario> => {
-    const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'}/auth/login`, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({email: email.trim().toLowerCase(), password: password || ''})
+    const result = await withConnectionTimeout(async signal => {
+      let response: Response;
+      try {
+        response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'}/auth/login`, {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({email: email.trim().toLowerCase(), password: password || ''}), signal
+        });
+      } catch {
+        throw new Error('No se pudo conectar con el servidor. Comprueba la conexión y vuelve a intentarlo.');
+      }
+      if (!response.ok) {
+        if(response.status===401 || response.status===403) throw new Error('Credenciales inválidas. Revisa tu correo y contraseña.');
+        if(response.status===429) throw new Error('Demasiados intentos. Espera unos minutos antes de volver a iniciar sesión.');
+        throw new Error('El servidor no está disponible en este momento. Vuelve a intentarlo.');
+      }
+      let result;
+      try { result=await response.json(); } catch { throw new Error('El servidor devolvió una respuesta inválida. Vuelve a intentarlo.'); }
+      if(typeof result?.access_token!=='string' || !result.access_token || !result.usuario?.usuario_id ||
+        !['ADMIN','OFICINA','REPARTIDOR','CLIENTE'].includes(result.usuario?.rol) || !Array.isArray(result.usuario?.permisos)) {
+        throw new Error('El servidor devolvió una sesión incompleta. Vuelve a intentarlo.');
+      }
+      return result;
     });
-    if (!response.ok) throw new Error('No se pudo iniciar sesión. Revisa el correo, la contraseña y la conexión.');
-    const result = await response.json();
     localStorage.setItem('ecologistica_access_token', result.access_token);
     AuthService.setUser(result.usuario);
     return result.usuario;

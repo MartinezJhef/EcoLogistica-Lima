@@ -1,9 +1,10 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { AuthService } from './auth';
 import { CUENTAS_PREDEFINIDAS } from '../test/demoFixtures';
 import { Usuario } from './api';
 
 describe('Servicio de Autenticación: AuthService', () => {
+  afterEach(()=>vi.useRealTimers());
   beforeEach(() => {
     localStorage.clear();
     vi.restoreAllMocks();
@@ -49,6 +50,28 @@ describe('Servicio de Autenticación: AuthService', () => {
     await expect(AuthService.login('no@existe.pe','incorrecta')).rejects.toThrow();
     await expect(AuthService.loginAsRole('ADMIN')).rejects.toThrow();
     expect(AuthService.getUser()).toBeNull();
+  });
+
+  it.each([[401,'Credenciales inválidas'],[429,'Demasiados intentos'],[503,'El servidor no está disponible']])('distingue HTTP %s sin guardar una sesión ni repetir credenciales',async(status,message)=>{
+    const fetch=vi.fn().mockResolvedValue({ok:false,status});globalThis.fetch=fetch;
+    await expect(AuthService.login('audit@example.test','no-publicar')).rejects.toThrow(String(message));
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem('ecologistica_access_token')).toBeNull();expect(AuthService.getUser()).toBeNull();
+  });
+  it('rechaza una respuesta HTTP 200 incompleta sin guardar un token inválido',async()=>{
+    globalThis.fetch=vi.fn().mockResolvedValue({ok:true,json:async()=>({access_token:'unexpected',usuario:{rol:'ADMIN'}})});
+    await expect(AuthService.login('audit@example.test','no-publicar')).rejects.toThrow('sesión incompleta');
+    expect(localStorage.getItem('ecologistica_access_token')).toBeNull();expect(AuthService.getUser()).toBeNull();
+  });
+  it('también limita la espera si el servidor envía cabeceras pero deja el cuerpo pendiente',async()=>{
+    vi.useFakeTimers();
+    globalThis.fetch=vi.fn().mockImplementation((_url,options)=>Promise.resolve({ok:true,json:()=>new Promise((_resolve,reject)=>{
+      options.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true});
+    })}));
+    const pending=AuthService.login('audit@example.test','no-publicar');
+    const rejected=expect(pending).rejects.toThrow('tardó demasiado');
+    await vi.advanceTimersByTimeAsync(30000);await rejected;
+    expect(localStorage.getItem('ecologistica_access_token')).toBeNull();expect(vi.getTimerCount()).toBe(0);
   });
 
   it('pingSupabase mide latencia o maneja desconexión', async () => {

@@ -86,5 +86,18 @@ describe('Componente de Vista: LoginView', () => {
       expect(onLoginSuccessMock).not.toHaveBeenCalled();
     });
   });
+
+  it('anuncia comprobación pendiente y permite recuperar la conexión sin borrar el formulario',async()=>{
+    globalThis.fetch=vi.fn().mockResolvedValueOnce({ok:false,status:503}).mockResolvedValueOnce({ok:true,status:200});
+    render(<LoginView onLoginSuccess={onLoginSuccessMock}/>);
+    expect(screen.getByRole('status')).toHaveTextContent('Comprobando conexión');
+    const email=screen.getByPlaceholderText('usuario@ecologistica.pe');
+    const password=screen.getByPlaceholderText('••••••••••••');
+    fireEvent.change(email,{target:{value:'audit@example.test'}});fireEvent.change(password,{target:{value:'borrador-privado'}});
+    fireEvent.click(await screen.findByRole('button',{name:'Volver a comprobar conexión'}));
+    await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent('Servidor conectado'));
+    expect(email).toHaveValue('audit@example.test');expect(password).toHaveValue('borrador-privado');
+    expect(onLoginSuccessMock).not.toHaveBeenCalled();
+  });
 });
 

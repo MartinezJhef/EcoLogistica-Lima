@@ -1,0 +1,36 @@
+{
+  "type": "REAL_CONTROLLED_CONNECTION_RECOVERY_TESTS",
+  "date": "2026-11-29",
+  "unit_tests_passed": 246,
+  "coverage": {
+    "statements_percent": 80.87,
+    "lines_percent": 83.0
+  },
+  "browser_stats": {
+    "startTime": "2026-11-29T20:14:04.726Z",
+    "duration": 7803.6759999999995,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "scope": "Synthetic server outage and recovery; three real browser engines; one login request only, retained form, named live status and alert, keyboard retry with retained focus, zero axe violations in the tested login error state. No production writes or human surveys.",
+  "limit": "Does not prove monthly uptime, all responses under 500 ms or integral WCAG conformance.",
+  "cases": [
+    {
+      "case": "inicio de sesi\u00f3n: ca\u00edda del servidor, aviso accesible y recuperaci\u00f3n sin perder datos",
+      "browser": "chromium",
+      "status": "passed"
+    },
+    {
+      "case": "inicio de sesi\u00f3n: ca\u00edda del servidor, aviso accesible y recuperaci\u00f3n sin perder datos",
+      "browser": "firefox",
+      "status": "passed"
+    },
+    {
+      "case": "inicio de sesi\u00f3n: ca\u00edda del servidor, aviso accesible y recuperaci\u00f3n sin perder datos",
+      "browser": "webkit",
+      "status": "passed"
+    }
+  ]
+}

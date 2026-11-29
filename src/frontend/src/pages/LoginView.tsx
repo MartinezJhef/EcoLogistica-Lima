@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { AuthService } from '../services/auth';
 import { Usuario, API_BASE_URL } from '../services/api';
+import { fetchWithTimeout } from '../services/connection';
 
 interface LoginViewProps {
   onLoginSuccess: (usuario: Usuario) => void;
@@ -19,13 +20,16 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
 
   // Verificación de conectividad con la API
   const [cloudStatus, setCloudStatus] = useState<{ ok: boolean; latencyMs?: number } | null>(null);
+  const [connectionAttempt, setConnectionAttempt] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
+    const controller = new AbortController();
+    setCloudStatus(null);
     const testCloud = async () => {
       const t0 = performance.now();
       try {
-        const res = await fetch(`${API_BASE_URL}/health`);
+        const res = await fetchWithTimeout(`${API_BASE_URL}/health`,{signal:controller.signal});
         const latency = Math.round(performance.now() - t0);
         if (isMounted) {
           setCloudStatus({ ok: res.ok, latencyMs: latency });
@@ -35,8 +39,8 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
       }
     };
     testCloud();
-    return () => { isMounted = false; };
-  }, []);
+    return () => { isMounted = false; controller.abort(); };
+  }, [connectionAttempt]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -48,7 +52,7 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
       onLoginSuccess(user);
     } catch (err: any) {
       setError(
-        err.response?.data?.detail || 
+        err.response?.data?.detail || err.message ||
         'Credenciales inválidas. Verifica tu correo y contraseña y la conexión al servidor.'
       );
     } finally {
@@ -156,12 +160,19 @@ export function LoginView({ onLoginSuccess }: LoginViewProps) {
                 background: '#556B2F'
               }} />
               <CloudLightning size={13} color="#556B2F" />
-              <span>
-                {cloudStatus?.ok 
+              <span role="status">
+                {cloudStatus === null ? 'Comprobando conexión con el servidor…' : cloudStatus.ok
                   ? `Servidor conectado (${cloudStatus.latencyMs}ms)`
                   : 'Servidor sin conexión'}
               </span>
             </div>
+            {(connectionAttempt>0 || (cloudStatus && !cloudStatus.ok)) && <div style={{marginTop:12}}>
+              {cloudStatus && !cloudStatus.ok && <p style={{fontSize:'0.8rem',color:'#3C4A3F'}}>No se pudo comprobar la conexión. Puedes volver a intentarlo sin borrar tus datos.</p>}
+              <button type="button" className="btn btn-secondary" aria-disabled={cloudStatus===null} onClick={()=>{
+                if(cloudStatus===null)return;
+                setCloudStatus(null);setConnectionAttempt(value=>value+1);
+              }}>Volver a comprobar conexión</button>
+            </div>}
           </div>
 
           {/* Formulario de Login */}

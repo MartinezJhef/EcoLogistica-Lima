@@ -2,6 +2,31 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { setupAudit } from './audit-fixtures';
 
+test('inicio de sesión: caída del servidor, aviso accesible y recuperación sin perder datos',async({page},info)=>{
+  await setupAudit(page,'');let healthChecks=0,logins=0,serverAvailable=false;
+  await page.route('**/api/v1/health',route=>{healthChecks++;return route.fulfill({status:serverAvailable?200:503,json:{status:serverAvailable?'ONLINE':'UNAVAILABLE'}});});
+  await page.route('**/api/v1/auth/login',route=>{logins++;return route.fulfill({status:503,json:{detail:'Unavailable'}});});
+  await page.goto('/login');
+  await expect(page.getByRole('status')).toHaveText('Servidor sin conexión');
+  const email=page.getByLabel('Correo Electrónico',{exact:true});
+  const password=page.getByLabel('Contraseña',{exact:true});
+  await email.fill('audit@example.test');await password.fill('clave-de-prueba');
+  await page.getByRole('button',{name:'Iniciar Sesión',exact:true}).click();
+  await expect(page.getByRole('alert')).toHaveText('El servidor no está disponible en este momento. Vuelve a intentarlo.');
+  await expect(page.getByRole('button',{name:'Iniciar Sesión',exact:true})).toBeEnabled();
+  expect(logins).toBe(1);
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
+  expect(result.violations).toEqual([]);
+  await info.attach('login-conexion-error',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  const previousChecks=healthChecks;serverAvailable=true;
+  await page.getByRole('button',{name:'Volver a comprobar conexión',exact:true}).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText(/Servidor conectado/);
+  await expect(page.getByRole('button',{name:'Volver a comprobar conexión',exact:true})).toBeFocused();
+  await expect(email).toHaveValue('audit@example.test');await expect(password).toHaveValue('clave-de-prueba');
+  expect(logins).toBe(1);expect(healthChecks).toBe(previousChecks+1);
+});
+
 test('sesión vencida: conserva borrador, anuncia error y reanuda la misma cuenta',async({page},info)=>{
   await setupAudit(page,'CLIENTE');
   await page.goto('/pedidos');await page.waitForLoadState('networkidle');
