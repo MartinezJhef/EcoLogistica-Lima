@@ -60,6 +60,11 @@ test('reporte histórico: alternativa estructurada, privada y navegable con tecl
   const dialog=page.getByRole('dialog',{name:'Reporte accesible'});
   await expect(dialog).toContainText('Fuente histórica conservada');await expect(dialog).toContainText('200');
   await expect(dialog.locator('dl').first()).toBeVisible();
+  // Audit the settled overlay and dialog, rather than a partially transparent
+  // animation frame (WebKit/Linux can otherwise report transient 1:1 contrast).
+  await dialog.locator('..').evaluate(async node=>{
+    await Promise.all(node.getAnimations({subtree:true}).map(animation=>animation.finished.catch(()=>{})));
+  });
   const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(result.violations).toEqual([]);
   await page.setViewportSize({width:320,height:800});
   await dialog.evaluate(node=>{
