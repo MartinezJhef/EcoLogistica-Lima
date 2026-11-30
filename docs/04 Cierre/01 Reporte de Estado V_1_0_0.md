@@ -2,38 +2,42 @@
 
 # Reporte de Estado del Proyecto (Status Report)
 
-> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
+**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
+**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
+**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
+**Video obligatorio:** último estado comunicado, en preparación por el equipo; MP4 final y entrega no verificados.
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026
-**Fecha de corte:** 27/11/2026 · **Versión:** 1.0.0
-**Periodo actual:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026
-
-> **Naturaleza de los datos.** Pruebas, commits y despliegues: evidencia técnica real, actualizada al 27/11/2026. Horas, costos incurridos del escenario, EVM, curvas complementarias y ánimo: **datos simulados**, autorizados para este cierre. No acreditan pagos, opiniones, reuniones ni aprobación de interesados.
-
-> **Actualización técnica final, 29/11/2026.** Versión `3cdcdf2` publicada y verificada; **256 pruebas web, 113 pruebas backend locales y 81 pruebas de navegador aprobadas**. Además, 90 comprobaciones de texto ampliado/espaciado en tres navegadores. Se incorporaron lectura accesible del reporte histórico, extensión explícita de sesión y mapas operables con teclado. Se conservan los límites de conformidad integral WCAG, SLA mensual y respuesta universal inferior a 500 ms. Encuestas simuladas permitidas según el usuario; video excluido. [Resultados y uso](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+> **Naturaleza de los datos.** Pruebas, commits y despliegues son evidencia técnica real. Horas, costos, EVM, ánimo (mood) y cinco casos SUS son **resultados simulados**. La aceptación académica de encuestas simuladas fue comunicada el 28/11/2026; no consta autorización docente adicional para horas, costos o mood. No acreditan pagos, opiniones ni aprobación de interesados. [Resultados técnicos y límites](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
 ## 1. Información de Alcance
 
-**Logros:** diez historias funcionales implementadas, integración web/API/móvil, rutas y entrega, analítica, PDF persistente y propuesta ambiental. Validación final: 256 pruebas web; 113 pruebas backend locales y tres pruebas adicionales de capacidad sobre PostGIS, además de la integración validada en CI; aceptación de cuatro roles en tres navegadores; Android compilado y despliegue aprobado. [CI y despliegue del último cambio funcional](evidencias/validacion-auditoria-final-29nov.json).
-
-**Cambios:** cuatro incrementos documentados frente a ocho sprints iniciales; Flutter sustituye la propuesta React Native. US-004 pasa de 3 a 5 SP por conciliación entre backlog e informe del Sprint 2: 58 → 60 SP, sin nueva funcionalidad. **Calidad:** se corrigieron truncamiento a 12 registros, bloqueo del último administrador, edición de pedidos cerrados y fecha UTC/Lima en aceptación.
+- **Logros completados:** diez historias, 67 SP y 99 subtareas terminadas; Sprints 1–4 cerrados. CI: 256 pruebas web y 81 de navegador; 113 backend locales aprobadas, Android e integración PostGIS verificados.
+- **Cambios al alcance (adiciones, eliminaciones o modificaciones):** 58 SP (backlog V_1_0_0) → 60 SP (V_1_1_0, US-004: 3→5) → 67 SP (Jira/V_1_2_0: 10/13/29/15). Reestimación de las mismas diez historias; Flutter sustituye React Native.
+- **Información de calidad (defectos o incidentes detectados):** corregidos listado limitado a 12 registros, bloqueo del último administrador, edición de pedidos cerrados y fecha UTC/Lima. ANA-26 conserva revisión integral pendiente.
 
 ## 2. Información de Cronograma
 
-**No completado:** aceptación humana, mood real y validaciones no funcionales pendientes fuera de los sprints. El video queda fuera de este encargo; sigue siendo requisito externo de la consigna. La meta original fue 05/11; estabilización técnica 26/11 (**+21 días**) y corte documental 27/11 (**+22 días**). La integración tardía, configuración del hosting y evidencia insuficiente afectaron la secuencia integración → aceptación → entrega. **Respuesta:** conservar la línea base, registrar desviación, adjuntar CI y ejecutar demo ensayada; PM coordina aceptación, QA conserva evidencias.
+- **Actividades/Hitos planificados pero no completados:** aceptación administrativa y sustentación; entrega final del video no verificada.
+- **Causa raíz de las desviaciones:** integración tardía de roles, hosting y evidencias; estabilización inicial 26/11, documentos 27/11 y mejoras técnicas 29/11.
+- **Impacto en próximos hitos o en la ruta crítica:** H-05 (05/11) se desplazó a 26/11 (+21 días técnicos) y 27/11 (+22 documentales). La sustentación continúa como último hito, sin holgura aprobada documentada.
+- **Acciones correctivas o preventivas planificadas:** conservar la línea base; QA exige CI y recorrido completo; PM coordina aceptación y ensayo de 10 min de gestión + 10 min de demostración.
 
 ## 3. Información de Costos
 
-**Escenario simulado:** AC del periodo S/ 2108.44; acumulado S/ 8036.25; BAC S/ 11467.50; CV favorable S/ 3431.25. Se modelan 1220 h frente a 1200 h (+20 h), compensadas por uso de herramientas gratuitas y reserva sin consumo simulado. No hay libro de gastos reales completo; autorización de nuevos cargos: S/ 0.00. **Control:** no contratar recursos pagos; separar valorización de horas y desembolsos.
+- **Fondos ejecutados en este periodo:** AC simulado S/ 2108.44; acumulado S/ 8036.25. No representa desembolsos acreditados.
+- **Causa raíz de la variación (mano de obra, materiales o estimaciones):** 1220 h modeladas frente a 1200 (+20 h); herramientas/cloud gratuitos en el escenario.
+- **Impacto en el presupuesto general o reserva de contingencia:** BAC S/ 11467.50; CV favorable simulado S/ 3431.25; reserva sin consumo simulado.
+- **Acciones correctivas o preventivas planificadas:** separar horas valorizadas de caja; registrar comprobantes; mantener gasto autorizado S/ 0.
 
 ## 4. Proyección (Look Ahead)
 
-Entregar los siete reportes y anexos, verificar enlaces y ensayar 10 min de gestión + 10 min de demo. En el escenario EVM, ETC técnico = S/ 0.00; las actividades de aceptación futuras quedan fuera de ese cierre modelado y se estimarán antes de contratar recursos. No hay autorización de gasto adicional.
+- **Logros/Entregables planificados para el próximo periodo:** presentar informes, demostrar el sistema, entregar el video obligatorio y registrar aceptación.
+- **Costos planificados para el próximo periodo:** ETC del escenario = S/ 0.00; usuarios reales o piloto se estimarán antes de comprometer fondos.
 
 ## 5. Riesgos, Incidentes y Comentarios
 
-Riesgos abiertos: suspensión/latencia del hosting gratuito, factores ambientales simulados, la revisión manual de accesibilidad pendiente en Jira. El monitoreo de dos horas obtuvo 239/240 respuestas disponibles (99.58% de muestras), sin demostrar SLA mensual. El objetivo universal <500 ms permanece sin acreditar. Las cinco encuestas SUS simuladas están aceptadas para esta entrega según la confirmación del usuario. Cierre documental preparado; aceptación administrativa pendiente de constancia del equipo. [Detalle EVM](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md) y [reporte final](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md).
-
----
+- **Nuevos riesgos identificados:** hosting gratuito, factores ambientales simulados y revisión integral WCAG (ANA-26).
+- **Nuevos incidentes (Issues) surgidos:** corte original: 1/240 muestras no disponible y login >500 ms; cuatro defectos corregidos. El monitoreo posterior conserva cinco fallos de API, sin acreditar SLA mensual.
+- **Comentarios relevantes:** SUS simulado 77.5 frente a meta ≥85; aceptación administrativa no registrada. [Métricas, fuentes y límites](06%20Reporte%20Final%20del%20Proyecto%20V_1_0_0.md); [backlog conciliado V_1_2_0](../02%20Planificaci%C3%B3n/01%20Transformando%20a%20%C3%A1gil%20V_1_2_0.md).
 
 [← Volver al README principal](../../README.md)

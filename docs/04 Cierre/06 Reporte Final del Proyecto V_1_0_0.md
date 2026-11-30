@@ -2,17 +2,14 @@
 
 # Reporte Final del Proyecto (Final Project Report)
 
-> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
+**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
+**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
+**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
+**Video obligatorio:** último estado comunicado, en preparación por el equipo; MP4 final y entrega no verificados.
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026
-**Fecha de corte:** 27/11/2026 · **Versión:** 1.0.0
-**Periodo actual:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026
+> **Naturaleza de los datos.** Pruebas, commits y despliegues son evidencia técnica real. Horas, costos, EVM, ánimo (mood) y cinco casos SUS son **resultados simulados**. La aceptación académica de encuestas simuladas fue comunicada el 28/11/2026; no consta autorización docente adicional para horas, costos o mood. No acreditan pagos, opiniones ni aprobación de interesados. [Resultados técnicos y límites](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
-> **Naturaleza de los datos.** Pruebas, commits y despliegues: evidencia técnica real, actualizada al 27/11/2026. Horas, costos incurridos del escenario, EVM, curvas complementarias y ánimo: **datos simulados**, autorizados para este cierre. No acreditan pagos, opiniones, reuniones ni aprobación de interesados.
-
-**Estado del cierre:** entrega técnica y documental preparada; aceptación administrativa por registrar. **Fecha de cierre documental:** 27/11/2026. No es una firma de aprobación del patrocinador.
-
-> **Actualización técnica final, 29/11/2026.** Versión `3cdcdf2` publicada y verificada; **256 pruebas web, 113 pruebas backend locales y 81 pruebas de navegador aprobadas**. Además, 90 comprobaciones de texto ampliado/espaciado en tres navegadores. Se incorporaron lectura accesible del reporte histórico, extensión explícita de sesión y mapas operables con teclado. Se conservan los límites de conformidad integral WCAG, SLA mensual y respuesta universal inferior a 500 ms. Encuestas simuladas permitidas según el usuario; video excluido. [Resultados y uso](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+**Fecha de cierre documental:** 27/11/2026. **Estado:** entrega preparada; aceptación administrativa no registrada.
 
 ## 1. Descripción General del Proyecto
 
@@ -32,21 +29,23 @@ Objetivo: módulos core operativos. Evidencia: pruebas por roles y recorrido cli
 
 ### 2.2 Calidad
 
-| Criterio / evidencia | Resultado al corte | Conclusión |
-|---|---|---|
-| Pruebas web | 256 aprobadas; construcción y precompresión correctas. 69 casos de accesibilidad/sesión en tres navegadores, 16 árboles nativos, 90 comprobaciones integrales de texto en tres navegadores y tres del diálogo móvil con texto ampliado aprobados. | Verificación técnica aprobada. |
-| Backend y base geoespacial | 113 pruebas locales aprobadas; cuatro integraciones omitidas bajo SQLite. Las tres nuevas pruebas de capacidad se ejecutaron aparte sobre PostGIS real y la validación funcional de CI aprobó. | La prueba PostgreSQL ejecuta planificación y replanificación sobre base real desechable. |
-| Aceptación automatizada | Cuatro roles × tres navegadores; pruebas completas y workflows aprobados. | No representa una encuesta ni aprobación humana. |
-| Android | Análisis, pruebas y compilación APK del workflow aprobados. | No acredita un piloto de campo en dispositivos de repartidores reales. |
-| Sitio publicado | 20 comprobaciones del 26/11 aprobadas: acceso, consultas, fechas inválidas y protección del PDF. | Se consultaron datos existentes sin crear registros en esta revisión. |
-| SUS | Cinco casos simulados: media 77.5; n humano real = 0. | Modalidad simulada permitida según el usuario; 77,5 queda 7,5 puntos por debajo de la meta original ≥85. |
-| Rendimiento | Resumen: mediana 458.45 ms, máximo 500.91; login por encima de 500 ms. | No se declara cumplimiento universal de 350/500 ms. |
-| Disponibilidad | Dos horas, 239/240 muestras disponibles, 99.58%. | No equivale a SLA mensual ni asegura continuidad del plan gratuito. |
-| Impacto ambiental | CO₂ y costos estimados según factores configurados y conservados por operación. | Factores simulados; no hay demostración física de -22%/25% ni neutralidad de carbono. |
+| Criterio / evidencia | Criterio planificado | Resultado al corte | Conclusión |
+|---|---|---|---|
+| Pruebas web | Cobertura ≥80%; flujos definidos sin fallos | CI: 256 aprobadas; cobertura 81.14% sentencias / 83.22% líneas. 69 casos de accesibilidad/sesión, 16 árboles nativos y 90 comprobaciones de texto. | Verificación aprobada en el alcance probado; no certifica conformidad integral WCAG. |
+| Backend/PostGIS | Cobertura ≥80%; planificación y replanificación con integridad | CI reporta 86% (2269/2648 = 85.69%); 113 locales aprobadas y cuatro omitidas. Capacidad e integración PostGIS verificadas aparte. | Se distinguen omisiones locales de las pruebas ejecutadas sobre PostGIS. |
+| Aceptación automatizada | Cuatro roles, tres navegadores, permisos respetados | 81/81 casos de navegador aprobados, incluidos doce de roles con API/PostGIS. | No es aceptación humana. |
+| Android | Análisis, pruebas y compilación correctos | Workflow aprobado, APK compilado. | No acredita piloto de campo. |
+| Sitio publicado | Operación integrada y descargas protegidas | Veinte comprobaciones autenticadas del 26/11; recursos públicos y salud HTTP 200 verificados el 29/11. | Evidencia puntual, sin atribuir continuidad mensual. |
+| SUS | ≥85; muestra real en meta original | Cinco casos simulados, 77.5; n humano = 0. | Modalidad simulada permitida; diferencia −7.5 puntos; no mide satisfacción real. |
+| Rendimiento | Todas las respuestas <500 ms; meta adicional de 350 ms donde aplique | Resumen: mediana 458.45 ms, máximo 500.91; login sobre 500 ms. Salud API posterior: p95 1251.58 ms con todos los intentos. | Meta universal no acreditada; los endpoints y ventanas se distinguen. |
+| Disponibilidad | ≥99.5% mensual | Inicial: 239/240, 99.58%; agregado posterior API: 123/128, 96.09%, cobertura horaria 1.57%. | Ninguna ventana equivale a SLA mensual. |
+| Impacto ambiental | −22% CO₂; hasta 25% según objetivo de planificación | CO₂/costos estimados con factores simulados e instantáneas históricas. | No hay piloto causal ni reducción física medida. |
 
-**Exenciones:** no consta aprobación formal de waivers. Se identifican brechas sin eliminarlas de la línea base. El video se excluye por instrucción del usuario en este encargo y permanece como requisito de evaluación externo.
+**Exenciones:** no consta aprobación formal de waivers. Se identifican brechas sin eliminarlas de la línea base. El video es requisito obligatorio de evaluación; último estado comunicado: en preparación. No se verificó el MP4 final ni su entrega.
 
 Fuentes de las métricas actuales: [CI y despliegue de calidad](evidencias/validacion-auditoria-final-29nov.json) y [mediciones de calidad y continuidad](anexos/Validaciones%20de%20calidad%20y%20continuidad%2027nov.md). Fuentes del corte previo: [registro de validación técnica](evidencias/validacion-tecnica.json), [análisis Playwright y latencia](../03%20Implementaci%C3%B3n/Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md), [monitoreo real original](../03%20Implementaci%C3%B3n/Sprint%204/evidencias/monitoreo-real-2h.json) y [anexo SUS simulado](../03%20Implementaci%C3%B3n/Sprint%204/08%20Anexo%20SUS%20simulado%20V_1_0_0.md).
+
+[Cobertura de CI y desglose de variaciones](02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md) · [Agregado posterior del monitoreo, con fallos](evidencias/resumen-disponibilidad-real-29nov.json).
 
 ### 2.3 Cronograma
 
@@ -54,15 +53,15 @@ Fuentes de las métricas actuales: [CI y despliegue de calidad](evidencias/valid
 |---|---|---|---|---|
 | H-01 Requerimientos | Predictivo | 23/07/2026 | Documentos de Inicio fechados 28/08; no hay acta de finalización de H-01. | No calculable con precisión; fecha de documento no prueba término del hito. |
 | H-02 Arquitectura/BD/mockups | Predictivo | 13/08/2026 | Artefactos de Planificación 04/09; actualizaciones técnicas posteriores. | No se inventa fecha de aceptación; incongruencia documental preservada. |
-| H-03 Desarrollo inicial | Adaptativo | 17/09/2026 | Integración técnica Sprints 1–3 registrada 18/11, commit d39d2e8. | Evidencia tardía de integración; no se usa como fecha individual de cada historia. |
-| H-04 Integración mapas/dashboard/PDF | Adaptativo | 15/10/2026 | PR #12/#13 integrados 19/11; correcciones 20–26/11. | +35 días hasta integración del 19/11; estabilización posterior. |
+| H-03 Desarrollo inicial | Adaptativo | 17/09/2026 | Integración técnica Sprints 1–3 registrada 18/11, commit d39d2e8. | +62 días hasta la evidencia de integración (17/09 → 18/11); el desarrollo pudo ser anterior y no se infiere la fecha individual de cada historia. |
+| H-04 Integración mapas/dashboard/PDF | Adaptativo | 15/10/2026 | [PR #12](https://github.com/MartinezJhef/EcoLogistica-Lima/pull/12) / [PR #13](https://github.com/MartinezJhef/EcoLogistica-Lima/pull/13) integrados 19/11; correcciones 20–26/11. | +35 días hasta integración del 19/11; estabilización posterior. |
 | H-05 Pruebas y presentación | Híbrido | 05/11/2026 | Estabilización técnica 26/11; documentos 27/11; sustentación aún no acreditada. | +21/+22 días calendario; no se afirma que la exposición ya ocurrió. |
 
 No se transforman los cortes simulados del EVM en fechas reales de aceptación. El SPI final de 1.0000 no cancela los retrasos del calendario original.
 
 ### 2.4 Costo
 
-Presupuesto modelado de planificación: S/ 11467.50, techo del acta S/ 12850.00. Costo final real integral: **no determinable sin horas/comprobantes**. Costo final **simulado**: S/ 8036.25; CV S/ 3431.25; CPI 1.4270; 1220 h modeladas frente a 1200 h previstas. La mayor valorización de mano de obra se compensa en el escenario con servicios gratuitos y contingencia sin consumo. Render/Neon se autorizaron con límite S/ 0; no se contrataron recursos pagos en este trabajo. [EVM reproducible](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md).
+BAC de planificación: S/ 11467.50; techo del acta: S/ 12850.00; **tolerancia CPI: 0.95–1.05**. Costo final real integral: **no determinable sin horas/comprobantes**. Costo final **simulado**: S/ 8036.25; CV S/ 3431.25; CPI 1.4270, por encima de la banda de tolerancia (costo simulado menor al previsto); 1220 h modeladas frente a 1200 h previstas. La mayor valorización de mano de obra se compensa en el escenario con servicios gratuitos y contingencia sin consumo. Render/Neon se autorizaron con límite S/ 0; no se contrataron recursos pagos en este trabajo. [EVM reproducible](03%20Reporte%20de%20An%C3%A1lisis%20de%20Valor%20Ganado%20-%20EVM%20V_1_0_0.md).
 
 ## 3. Resumen de Riesgos, Incidentes e Impedimentos
 
@@ -71,17 +70,21 @@ Presupuesto modelado de planificación: S/ 11467.50, techo del acta S/ 12850.00.
 | RSK-01 / APIs y hosting gratuitos | Riesgo materializado parcialmente | Latencia y una muestra HTTP no disponible durante monitoreo. | Mediciones, manejo de errores y conservación del último resultado; monitoreo continuo por ampliar. |
 | RSK-02 / retraso | Riesgo materializado | Correcciones y despliegue posteriores al 05/11. | Priorización de integración y regresión; conservar desviación y preparar demo reproducible. |
 | RSK-03 / factores ambientales | Riesgo abierto | Parámetros actuales identificados como simulados. | Fuente y vigencia visibles, instantáneas históricas; validar factores reales antes de operar. |
-| RSK-04 / encuestas y ánimo | Encuestas simuladas permitidas | Cinco casos SUS simulados entregados; mood sin medición humana. | Encuestas aceptadas según confirmación del usuario; conservar la etiqueta simulada. La aceptación del mood mantiene su condición propia. |
+| RSK-04 / encuestas y ánimo | Riesgo de validez de la evidencia | SUS y mood simulados con fines académicos; no acreditan satisfacción real. | Conservar procedencia y separar la modalidad SUS permitida de la aceptación docente del mood, no acreditada. |
 | RSK-06 / acceso y datos | Riesgo mitigado en flujos probados | Sesión vencida y permisos podían confundir al usuario; acceso a reportes requiere rol. | Recuperación de sesión, autorización de servidor, PDF privado; no se declara certificación legal. |
 | RSK-07/11 / coherencia y trazabilidad | Incidente documental | Stack inicial distinto al real; SP discrepantes y capturas antiguas de Jira. | Versiones V_1_1_0 y matriz de fuentes; corte Jira final: cuatro sprints cerrados y 99 subtareas terminadas; corte de calidad posterior: 122 Listo y ANA-26 En curso. |
 | INC-26-01 / listados | Defecto corregido | Solo primeros 12 vehículos/conductores visibles. | Recuperación de páginas y orden estable; regresión automatizada. |
 | INC-26-02 / último administrador | Defecto corregido | Posible pérdida de capacidad de administración. | Rechazo de eliminación/bloqueo/cambio de rol del último administrador activo. |
 | INC-26-03 / pedidos cerrados | Defecto corregido | Preferencias y formulario podían conservar estado editable incorrecto. | Bloqueo de cerrados en API/interfaz y actualización del estado al recargar. |
 | INC-26-04 / UTC-Lima en smoke test | Defecto de prueba corregido | CI programaba mañana usando UTC y rechazaba iniciar la ruta. | Fecha Lima en script; recorrido desechable y workflow repetidos con éxito. |
+| IMP-001 / **Serialización Geoespacial en PostGIS con SQLAlchemy:** Dificultad para convertir geometrías WKB binarias nativas de PostGIS a formato GeoJSON estándar en las respuestas REST de FastAPI para la entidad `PEDIDO`. **Impacto:** Bloqueo temporal en el consumo de coordenadas en el frontend React. | Impedimento, Sprint 1 | Bloqueo consignado en el registro histórico; no se atribuye una nueva incidencia al cierre. | Se integró la librería `GeoAlchemy2` junto con serializadores personalizados en Pydantic utilizando `ST_AsGeoJSON` de PostGIS. Se implementó suite de pruebas de regresión. [Registro fuente](../03%20Implementaci%C3%B3n/Sprint%201/02%20Registro%20de%20Impedimentos%20V_1_0_0.md). |
+| IMP-011 / **Dificultad para considerar las restricciones del cliente en la planificación de las entregas.** Durante las pruebas, podría ocurrir que las preferencias y restricciones registradas, como los horarios permitidos para recibir pedidos o las condiciones especiales de entrega, no se tengan en cuenta al organizar las rutas. Esto podría ocasionar entregas fuera del horario solicitado, incumplimiento de las condiciones del cliente y una disminución en la calidad del servicio. | Impedimento propuesto, Sprint 2 | El documento fuente lo presenta como propuesta; no acredita que ocurriera ni su resolución efectiva. | Revisar la comunicación entre el módulo de preferencias del cliente y el componente de planificación de rutas. Verificar que las restricciones registradas estén disponibles y sean consideradas al generar las rutas. Realizar pruebas con diferentes horarios y condiciones de entrega para comprobar que la planificación respete las restricciones definidas. [Registro fuente V_1_3_0](../03%20Implementaci%C3%B3n/Sprint%202/02%20Registro%20de%20Impedimentos%20V_1_3_0.md). |
+
+Los dos registros anteriores conservan su redacción fuente. En particular, el estado «Cerrado» del registro propuesto de Sprint 2 no se convierte en prueba de ocurrencia o resolución.
 
 ## 4. Evaluación del Éxito y Cierre
 
-**Satisfacción de interesados:** no hay medición real de aceptación. SUS simulado 77.5 y feedback simulado no se convierten en aprobación. El equipo debe registrar una sesión real y las observaciones recibidas.
+**Satisfacción de interesados:** no hay medición real de aceptación. SUS simulado 77.5 y feedback simulado no se convierten en aprobación. No se aportaron mediciones reales adicionales (n, fecha o resultado); se conserva únicamente el resultado simulado y su limitación.
 
 **Satisfacción y reconocimiento del equipo:** mood simulado final 4.2/5 (no opiniones reales). Se reconoce la contribución de los cinco roles documentados a planificación, implementación, calidad y comunicación, sin atribuir horas reales no registradas. La discusión de carga y reconocimiento se propone para la reunión de cierre.
 

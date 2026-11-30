@@ -2,17 +2,14 @@
 
 # Tableros de Control Híbridos (Hybrid Dashboards)
 
-> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
+**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
+**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
+**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
+**Video obligatorio:** último estado comunicado, en preparación por el equipo; MP4 final y entrega no verificados.
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026
-**Fecha de corte:** 27/11/2026 · **Versión:** 1.0.0
-**Periodo actual:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026
+> **Naturaleza de los datos.** Pruebas, commits y despliegues son evidencia técnica real. Horas, costos, EVM, ánimo (mood) y cinco casos SUS son **resultados simulados**. La aceptación académica de encuestas simuladas fue comunicada el 28/11/2026; no consta autorización docente adicional para horas, costos o mood. No acreditan pagos, opiniones ni aprobación de interesados. [Resultados técnicos y límites](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
-> **Naturaleza de los datos.** Pruebas, commits y despliegues: evidencia técnica real, actualizada al 27/11/2026. Horas, costos incurridos del escenario, EVM, curvas complementarias y ánimo: **datos simulados**, autorizados para este cierre. No acreditan pagos, opiniones, reuniones ni aprobación de interesados.
-
-**Frecuencia:** actualización técnica en cada integración/despliegue; revisión de gestión al cierre de cada sprint; corte consolidado 27/11/2026. No es un tablero en tiempo real.
-
-> **Actualización técnica final, 29/11/2026.** Versión `3cdcdf2` publicada y verificada; **256 pruebas web, 113 pruebas backend locales y 81 pruebas de navegador aprobadas**. Además, 90 comprobaciones de texto ampliado/espaciado en tres navegadores. Se incorporaron lectura accesible del reporte histórico, extensión explícita de sesión y mapas operables con teclado. Se conservan los límites de conformidad integral WCAG, SLA mensual y respuesta universal inferior a 500 ms. Encuestas simuladas permitidas según el usuario; video excluido. [Resultados y uso](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+**Frecuencia de actualización:** técnica por integración/despliegue; gestión al cierre de cada sprint. No es un tablero en tiempo real.
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
@@ -22,16 +19,20 @@ Colores con redundancia textual: VERDE = evidencia técnica aprobada; ÁMBAR = c
 
 ## 2. Tabla Semáforo (RAG Chart) por Componente
 
+Umbrales de lectura del tablero: verde = criterio acreditado; ámbar = condición o evidencia parcial; rojo = desviación observada o entrega obligatoria sin evidencia. No sustituyen aprobación del docente.
+
 | Componente / Entregable | Enfoque | Estado | Observación / Umbral |
 |---|---|---|---|
-| Requisitos, arquitectura y presupuesto | Predictivo | ÁMBAR | Versiones conciliadas; horas y ejecución financiera simuladas. |
-| US-001–US-010 e integración | Adaptativo | VERDE técnico | Historias con implementación y recorridos automatizados; no equivale a aceptación de stakeholders. |
-| Web, API, móvil y despliegue | Adaptativo | VERDE | 256 web, 105 backend locales y capacidad/PostGIS en CI, E2E multirrol y Android; workflows de la versión de referencia aprobados; evidencia del 28/11 enlazada. |
-| Cronograma macro | Predictivo | ROJO | 21 días hasta estabilización técnica; 22 hasta corte documental frente al 05/11. |
-| Costo / EVM | Predictivo | ÁMBAR | CPI 1.4270 del escenario; registro económico real no disponible. |
-| SUS simulado autorizado | Híbrido | ÁMBAR | Cinco casos simulados entregados, SUS 77.5; modalidad permitida según el usuario. Meta original ≥85 no alcanzada; no acredita aceptación humana. |
-| Disponibilidad / latencia | Híbrido | ÁMBAR | 99.58% de 240 muestras en dos horas; máximo del resumen 500.91 ms; no SLA mensual. |
-| Documentos y transición | Predictivo | ÁMBAR | Paquete y guía preparados; aceptación administrativa y capacitación por registrar. |
+| Requisitos, arquitectura y presupuesto | Predictivo | 🟡 Ámbar | Verde: versiones conciliadas y ejecución económica respaldada; ámbar: escenario simulado; rojo: documentación incoherente o ausente. Versiones conciliadas; horas/costos simulados. |
+| US-001–US-010 e integración | Adaptativo | 🟢 Verde técnico | Verde: diez historias trazadas y flujos automatizados aprobados; ámbar: evidencia parcial; rojo: fallo crítico. No equivale a aceptación humana. |
+| Web, API, móvil y despliegue | Adaptativo | 🟢 Verde | Verde: CI y despliegue del mismo commit aprobados; ámbar: comprobación parcial; rojo: fallo. `3cdcdf2`, 29/11: 256 pruebas web, 113 backend locales, 81 de navegador y Android aprobados. |
+| Cronograma macro | Predictivo | 🔴 Rojo | Verde: H-05 ≤05/11; ámbar: riesgo de demora aún sin incumplir; rojo: fecha superada. +21 días técnicos iniciales y +22 documentales. |
+| Costo / EVM | Predictivo | 🟡 Ámbar | Verde: CPI 0.95–1.05 y costos respaldados; ámbar: escenario sin libro real; rojo: sobrecosto acreditado fuera de tolerancia. CPI simulado 1.4270, fuera de banda por costo menor modelado. |
+| SUS | Híbrido | 🟡 Ámbar | Verde: SUS ≥85 con la muestra real de la meta original; ámbar: simulación permitida que no acredita satisfacción; rojo: medición real bajo meta. Cinco casos simulados, 77.5. |
+| Disponibilidad | Híbrido | 🟡 Ámbar | Verde: ≥99.5% mensual acreditado; ámbar: muestreo insuficiente; rojo: incumplimiento mensual demostrado. Corte inicial 239/240 (99.58%); corte posterior API 123/128 (96.09%); no SLA mensual. |
+| Latencia | Híbrido | 🔴 Rojo | Verde: todas las operaciones evaluadas <500 ms; ámbar: cobertura parcial sin excedencias; rojo: excedencia observada. Resumen máximo 500.91 ms y login sobre meta; salud API p95 1251.58 ms en el agregado posterior. |
+| Documentos y transición | Predictivo | 🟡 Ámbar | Verde: siete informes, enlaces y aceptación registrados; ámbar: archivos preparados con aceptación pendiente; rojo: entregable faltante. Guías y paquete disponibles. |
+| Video del proyecto | Predictivo | 🔴 Rojo (entrega no verificada) | Verde: MP4 de ~5 min en `docs/05 Video proyecto`, con ambos segmentos; ámbar: archivo existente en revisión; rojo: archivo final no verificado. Último estado comunicado: en preparación por el equipo. |
 
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
@@ -47,11 +48,13 @@ Interpretación: el EV simulado queda bajo PV hasta P3 y converge al cierre. La 
 
 Filtro visible: 01/09/2026–27/11/2026. Unidad: recuento de actividades, no Story Points. El aumento final de Listo corresponde a la regularización de estados realizada el 27/11 y no permite reconstruir fechas históricas de desarrollo. Esta captura corresponde al corte previo: 119 Listo y cuatro Por hacer. El corte de calidad posterior tiene 122 Listo y ANA-26 En curso. Las diez historias suman 67 SP; sus 99 subtareas están terminadas. Se conservan el corte inicial y las curvas simuladas como antecedentes identificados.
 
+El espacio de Jira se denomina **«Proyecto Ecologistica Huancayo»**; las capturas corresponden al proyecto ANA y sus historias ANA-* contrastadas con EcoLogística Lima. El motivo de esa denominación no está documentado; no se renombra ni se inventa una explicación.
+
 ### 3.3 Relación Costo-Cronograma (SPI vs. CPI con tamaño CSI)
 
 ![Burbujas SPI y CPI](evidencias/evm-burbujas.png)
 
-CSI se define aquí como **Cost-Schedule Index = CPI × SPI**, no índice de satisfacción. El área de cada burbuja es proporcional a CSI. El punto final (1.0000; 1.4270) conserva una advertencia: el SPI monetario no representa cumplimiento de la fecha original. Todos los puntos son simulados.
+CSI se define aquí como **Cost-Schedule Index = CPI × SPI**, no índice de satisfacción. El área de cada burbuja es proporcional a CSI. Trayectoria comprobada en el CSV: P1 (SPI 0.6000; CPI 0.9740), atraso y sobrecosto leve → P2 (0.6667; 1.1361), mejora del costo desde P2 → P3 (0.8333; 1.4509) → cierre (1.0000; 1.4270; CSI 1.4270). El SPI monetario final no refleja el retraso original de +21/+22 días. Todos los puntos son simulados.
 
 ### 3.4 Medidores de Estado / Gráficos de Barras
 
@@ -61,7 +64,7 @@ Interpretación: 100% de PV/EV del escenario y 70.08% del BAC valorizado como AC
 
 ## 4. Acciones activadas por el tablero
 
-PM registra aceptación y desviación de fecha; QA conserva pruebas; líder técnico observa hosting y latencia; producto coordina SUS real; comunicaciones consolida horas y datos faltantes. Responsabilidades propuestas según los roles documentados, sin atribuir asistencia o compromisos nuevos a una reunión no acreditada.
+PM registra aceptación y desviación de fecha; QA conserva pruebas; líder técnico observa hosting y latencia; producto conserva el SUS simulado permitido y planifica validación real para una operación posterior; comunicaciones consolida horas y datos faltantes. Responsabilidades propuestas según los roles documentados, sin atribuir asistencia o compromisos nuevos a una reunión no acreditada.
 
 ---
 

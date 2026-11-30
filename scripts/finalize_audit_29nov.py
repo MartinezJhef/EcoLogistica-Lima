@@ -86,3 +86,5 @@ for folder in ['03 Implementación', '03 Inplementación']:
         write(path, '\n'.join(lines))
 
 print('Actualización final aplicada con evidencias de la versión publicada; límites conservados.')
+import runpy
+runpy.run_path(str(ROOT/'scripts/apply_closure_editorial_corrections.py'), run_name='__main__')

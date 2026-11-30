@@ -2,29 +2,26 @@
 
 # Reporte Final de Lecciones Aprendidas (Final Lessons Learned Report)
 
-> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
+**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
+**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
+**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
+**Video obligatorio:** último estado comunicado, en preparación por el equipo; MP4 final y entrega no verificados.
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026
-**Fecha de corte:** 27/11/2026 · **Versión:** 1.0.0
-**Periodo actual:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026
+> **Naturaleza de los datos.** Pruebas, commits y despliegues son evidencia técnica real. Horas, costos, EVM, ánimo (mood) y cinco casos SUS son **resultados simulados**. La aceptación académica de encuestas simuladas fue comunicada el 28/11/2026; no consta autorización docente adicional para horas, costos o mood. No acreditan pagos, opiniones ni aprobación de interesados. [Resultados técnicos y límites](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
-> **Naturaleza de los datos.** Pruebas, commits y despliegues: evidencia técnica real, actualizada al 27/11/2026. Horas, costos incurridos del escenario, EVM, curvas complementarias y ánimo: **datos simulados**, autorizados para este cierre. No acreditan pagos, opiniones, reuniones ni aprobación de interesados.
-
-**Fecha de consolidación:** 27/11/2026. **Fecha de reunión de cierre:** no se acredita una reunión realizada; se propone usar este documento como agenda y registrar después asistentes/acuerdos reales. Las recomendaciones son una síntesis analítica del repositorio y de los incidentes comprobados.
-
-> **Actualización técnica final, 29/11/2026.** Versión `3cdcdf2` publicada y verificada; **256 pruebas web, 113 pruebas backend locales y 81 pruebas de navegador aprobadas**. Además, 90 comprobaciones de texto ampliado/espaciado en tres navegadores. Se incorporaron lectura accesible del reporte histórico, extensión explícita de sesión y mapas operables con teclado. Se conservan los límites de conformidad integral WCAG, SLA mensual y respuesta universal inferior a 500 ms. Encuestas simuladas permitidas según el usuario; video excluido. [Resultados y uso](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+**Fecha de Reunión de Cierre:** no registrada en el expediente; no hay fecha programada ni asistentes confirmados. **Fecha de consolidación:** 27/11/2026. Las recomendaciones son síntesis documental, no acuerdos de una reunión acreditada.
 
 ## 1. Matriz Consolidada de Aprendizajes
 
 | Categoría de gestión | Prácticas efectivas: qué mantener | Oportunidades: qué evitar/ajustar | Recomendación para futuros equipos |
 |---|---|---|---|
-| Desempeño del equipo | Reparto de áreas y pruebas compartidas. | La concentración de integración aumenta presión; el mood disponible es simulado. | Revisar capacidad por sprint y acordar suplencia por módulo; PM verifica WIP semanal. |
-| Evolución y control del alcance | Diez historias trazables a requisitos. | SP y agrupaciones difieren entre Jira y documentos; 58/60 SP. | Versionar estimaciones, distinguir cambio de esfuerzo de cambio funcional y adjuntar exportación de backlog por corte. |
+| Desempeño del equipo | Reparto de áreas y pruebas compartidas; la retrospectiva de Sprint 1 registra diarias de 15 minutos y coordinación PO–equipo técnico. Es evidencia documental, sin comprobación independiente de asistencia. | La concentración de integración aumenta presión; el mood disponible es simulado. | Revisar capacidad por sprint y acordar suplencia por módulo; PM verifica WIP semanal. |
+| Evolución y control del alcance | Diez historias trazables a requisitos. | 58 → 60 → 67 SP; no hay registro contemporáneo completo de cada reestimación. Son las mismas diez historias. | Versionar estimaciones, distinguir cambio de esfuerzo de cambio funcional y adjuntar exportación de backlog por corte. |
 | Cronograma híbrido | Combinar hitos predictivos con entregas funcionales. | El plan de ocho sprints no representa los cuatro incrementos documentados. | Mantener ambos calendarios, justificar variaciones y ligar cada hito a evidencia de aceptación; no reiniciar línea base para ocultar demora. |
 | Presupuesto y costos | Priorizar software abierto y servicios gratuitos con gasto autorizado cero. | Presupuesto académico no equivale a desembolso; faltan horas reales. | Registrar horas por rol y gastos respaldados; separar BAC, techo, contingencia, costo económico y caja. |
-| Técnicas de estimación | Descomposición por historias y criterios concretos. | No hay velocidad comparable con iteraciones desiguales ni historial suficiente. | Usar rangos y capacidad observada; no convertir SP/commits en horas. Reestimar tras integrar datos, roles y despliegue. |
-| Aseguramiento de calidad | Regresiones en base real y tres navegadores; CI/CD antes del despliegue. | Pruebas positivas no cubrían límites de listado, último administrador y estados terminales. | Añadir casos de frontera y permisos a la DoD; ensayar después de 19:00 Lima para detectar UTC al día siguiente. |
-| Involucramiento de interesados | Documentar límites y distinguir mediciones de simulaciones. | Piloto y SUS real se pospusieron; no hay aceptación humana demostrada. | Programar cinco participantes desde planificación y obtener consentimiento y respuestas antes del cierre; no reemplazar satisfacción con E2E. |
+| Técnicas de estimación | Descomposición por historias y criterios concretos. | Duración subestimada: +21 días hasta estabilización inicial; +20 h de integración/QA en el escenario simulado. Los 10/13/29/15 SP no son velocidad comparable por duración desigual. | Estimar duración y costos por rangos y capacidad observada; reservar margen de integración en el último sprint y reestimar su costo. No convertir SP/commits en horas ni tratar las +20 h simuladas como registro real. |
+| Aseguramiento de calidad | Regresiones en base real y tres navegadores; CI/CD antes del despliegue. | Pruebas positivas no cubrían límites de listado, último administrador y estados terminales. | Añadir casos de frontera y permisos a la DoD; ensayar desde las 19:00 Lima, cuando UTC ya está en el día siguiente (Lima = UTC−5), para detectar errores de fecha operativa. |
+| Involucramiento de interesados | La retrospectiva de Sprint 1 registra coordinación entre PO y equipo técnico y relación con operaciones; se conserva como antecedente documental. No se aportaron actas de demos o aceptación docente, ni se atribuye una reunión nueva. | Piloto y SUS real se pospusieron; no hay aceptación humana demostrada. | Programar cinco participantes desde planificación y obtener consentimiento y respuestas antes del cierre; no reemplazar satisfacción con E2E. |
 | Riesgos, incidentes e impedimentos | Registro explícito y respuestas de seguridad, datos e infraestructura. | Dependencia de servicios gratuitos y evidencias históricas sin corte. | Asignar propietario, disparador, acción y prueba de eficacia; revisar riesgos en cada review y al transferir operación. |
 
 ## 2. Conclusiones de la Retrospectiva de Cierre
@@ -37,6 +34,14 @@ La gestión financiera debe iniciar con una regla de medición: este cierre pued
 
 Una versión funcional no demuestra por sí sola satisfacción, ahorro ambiental real ni SLA mensual. Los cinco casos SUS y el mood permiten ejercitar el análisis, con su etiqueta simulada; la validación con personas se planifica anticipadamente y se conserva sin atribuciones inventadas.
 
+### Antecedentes de las retrospectivas de Sprints 1–3
+
+- **Sprint 1:** la [retrospectiva V_1_0_0](../03%20Implementaci%C3%B3n/Sprint%201/04%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) destaca PostGIS/Pydantic y entornos Docker; propone contratos API tempranos y distribuir conocimiento de infraestructura. Sus descripciones de ceremonias se citan como registro documental.
+- **Sprint 2:** la [retrospectiva provisional V_1_2_0](../03%20Implementaci%C3%B3n/Sprint%202/04%20Retrospectiva%20del%20Sprint%20V_1_2_0.md) identifica historias Listo con 18 subtareas pendientes y discrepancias de SP; recomienda vincular evidencia y estados. No acredita una reunión ni acuerdos aprobados.
+- **Sprint 3:** la [retrospectiva V_1_0_0](../03%20Implementaci%C3%B3n/Sprint%203/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) recoge restricciones del optimizador, mapas y reoptimización; propone pruebas de integración después de cada cambio y coordinación backend/frontend.
+
+Estas fuentes se integran con la retrospectiva de Sprint 4 sin convertir propuestas o documentos retrospectivos en constancias de reuniones realizadas.
+
 ### Acciones propuestas para la transferencia
 
 | Acción | Responsable propuesto | Criterio observable |
@@ -47,7 +52,7 @@ Una versión funcional no demuestra por sí sola satisfacción, ahorro ambiental
 | Verificar enlaces, pruebas y monitorización antes de sustentar. | Maylit / QA | Validador documental y CI aprobados; ventana de monitoreo y sus límites visibles. |
 | Comunicar acceso, soporte y pendientes a quienes recibirán el sistema. | Diego / comunicaciones | Guía compartida; credenciales por canal privado; soporte aceptado expresamente. |
 
-No se atribuye la aprobación de estas acciones a una reunión no documentada. Se conservan las [retrospectivas del Sprint 4](../03%20Implementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) y el [registro de riesgos](../02%20Planificaci%C3%B3n/03%20Registro%20de%20riesgos%20V_1_0_0.md) como antecedentes para la discusión.
+No se atribuye la aprobación de estas acciones a una reunión no documentada. Se conservan las [retrospectivas del Sprint 4](../03%20Inplementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) y el [registro de riesgos](../02%20Planificaci%C3%B3n/03%20Registro%20de%20riesgos%20V_1_0_0.md) como antecedentes para la discusión.
 
 ---
 
