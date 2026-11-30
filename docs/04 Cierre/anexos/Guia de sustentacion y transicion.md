@@ -25,7 +25,7 @@ Los responsables son propuesta de exposición basada en los roles del proyecto, 
 | 2:15–3:30 | Mostrar pedido, horario, coordenadas y vínculo de cliente | Validaciones; preferencias antes del reparto. |
 | 3:30–5:30 | En entorno desechable, planificar y consultar mapa/itinerario | Ruta vial y asignación; respuesta de API persistida. En producción usar una ruta de prueba existente, sin alterar pedidos de negocio. |
 | 5:30–7:00 | Mostrar recepción de itinerario, entrega y regreso en entorno de pruebas | ASIGNADO → EN_TRANSITO → ENTREGADO/NO_ENTREGADO; regreso confirma COMPLETADA. |
-| 7:00–9:00 | Sostenibilidad: periodo 24/11/2026 para los registros de prueba conocidos, o periodo con datos completados confirmado antes | Indicadores con unidades y factores simulados visibles; PDF guardado y descarga privada. No presentar 2.90 kg estimados como medición física. |
+| 7:00–9:00 | Sostenibilidad: periodo 24/11/2026 para los registros de prueba conocidos, o periodo con datos completados confirmado antes | Indicadores con unidades y factores simulados visibles; PDF guardado, descarga privada y «Leer reporte accesible». No presentar 2.90 kg estimados como medición física. |
 | 9:00–10:00 | Mostrar compensación, fuente de factores y prueba de acceso por rol | Porcentajes suman 100%; propuesta no implica compra de créditos o árboles plantados. |
 
 Los pasos en un entorno desechable son una alternativa operativa para demostrar escrituras sin afectar datos de producción. Prepararlo y ensayarlo antes de la exposición; no se declara que la sustentación ya ocurrió.
@@ -44,6 +44,7 @@ Confirmar el acceso de las cuentas antes de exponer y mantener sus contraseñas 
 - Credenciales: entregar por canal privado; los reportes y el ZIP no deben contener contraseñas, tokens ni cadenas de base de datos.
 - Recuperación: conservar esquema/migraciones y respaldo privado de base; probar restauración en entorno separado antes de borrar o sustituir producción. No hay restauración productiva nueva ejecutada en este cierre documental.
 - Caída de red: mostrar error y reintento; usar el entorno local ensayado y explicar el cambio de entorno. No usar una imagen para aparentar una ejecución en vivo.
+- Sesión y lectura: antes de vencer se puede usar «Extender sesión»; si ya venció, identificarse con la misma cuenta para recuperar el formulario en memoria. Se puede pausar la actualización de Sostenibilidad para leer y abrir la versión accesible de un reporte histórico. [Guía actualizada](../../../docs/GUIA_DE_USO_Y_REPORTES.md).
 
 ## 4. Cierre administrativo y soporte propuestos
 

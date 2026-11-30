@@ -2,9 +2,7 @@
 
 # Revisión de la rúbrica final
 
-> **Actualización técnica del 29/11/2026.** [248 pruebas unitarias, 72 casos de navegador, correcciones de acceso y pausa del panel; despliegue y monitor comprobados](Validacion%20de%20conexion%2029nov.md). Se conservan los cortes anteriores y sus límites.
-
-> **Evidencia adicional del 28/11/2026.** [Resultados actuales de sesión, navegación, interfaz nativa de accesibilidad y disponibilidad](Cierre%20de%20validaciones%2028nov.md). 248 pruebas unitarias web, 60 casos de accesibilidad/sesión, 16 árboles nativos y tres verificaciones móviles adicionales aprobados. Jira ANA-26 sigue En curso; no se acredita conformidad integral WCAG ni SLA mensual. [CI y despliegue verificados](../evidencias/validacion-conexion-publicada-29nov.json).
+> **Actualización final de interfaces, 29/11/2026.** [256 pruebas web, 113 backend, 81 casos de navegador y 90 comprobaciones de texto; publicación verificada](Validacion%20final%20de%20interfaces%2029nov.md). Se conservan los resultados históricos y los límites de acreditación.
 
 **Fuente:** consigna final proporcionada por el usuario, secciones 2–4 y plantillas de la sección 5. **Corte:** 28/11/2026. Esta revisión distingue archivos entregados, mediciones verificadas y hechos que todavía no están acreditados. No asigna una nota en nombre del docente.
 
@@ -24,14 +22,14 @@
 
 ## Comprobaciones técnicas actuales
 
-- 248 pruebas unitarias web aprobadas y 60 casos de accesibilidad/sesión en Chromium, Firefox y WebKit sin violaciones detectadas en el alcance probado.
-- 105 pruebas backend locales aprobadas; las integraciones omitidas bajo SQLite se distinguen de las ejecuciones sobre PostGIS. Las tres nuevas pruebas de capacidad y la integración funcional de CI se ejecutaron sobre base real desechable.
+- 256 pruebas unitarias web aprobadas y 69 casos de accesibilidad/sesión en Chromium, Firefox y WebKit sin violaciones detectadas en el alcance probado.
+- 113 pruebas backend locales aprobadas; las integraciones omitidas bajo SQLite se distinguen de las ejecuciones sobre PostGIS. Las tres nuevas pruebas de capacidad y la integración funcional de CI se ejecutaron sobre base real desechable.
 - 150 pedidos/15 vehículos: optimización 2,099 s y reoptimización 0,049 s; 1.000 pedidos/50 vehículos: integridad comprobada. Son cargas sintéticas contra el motor y PostGIS reales con adaptador vial controlado; no se extrapolan al proveedor OSRM público o a concurrencia del alojamiento gratuito.
 - Monitoreo horario implementado y primera ejecución conservada, incluido el timeout de API. La comprobación posterior al despliegue obtuvo web/API HTTP 200. No acredita disponibilidad mensual ni un objetivo universal de respuesta inferior a 500 ms.
 - Recuperación de una exportación pendiente y PDF tras reinicio local medidos en 2,387 s; no se afirma failover de producción.
 - Sprints 1–4 cerrados, diez historias/67 SP, 99 subtareas y siete épicas terminadas. Jira registra 122/123 actividades Listo; ANA-26 está En curso: las pruebas, la inspección nativa y los recorridos revisados no acreditan todos los criterios de conformidad integral WCAG 2.1 AA.
 
-[Resultados técnicos y límites](Validaciones%20de%20calidad%20y%20continuidad%2027nov.md) · [Estado de Jira](Estado%20final%20del%20cierre%20Jira.md) · [CI y despliegue verificados](../evidencias/validacion-conexion-publicada-29nov.json).
+[Resultados técnicos y límites](Validaciones%20de%20calidad%20y%20continuidad%2027nov.md) · [Estado de Jira](Estado%20final%20del%20cierre%20Jira.md) · [CI y despliegue verificados](../evidencias/validacion-auditoria-final-29nov.json).
 
 ## Qué impide afirmar «100 % de la rúbrica»
 

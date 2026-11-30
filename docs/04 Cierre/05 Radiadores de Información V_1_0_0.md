@@ -6,7 +6,7 @@
 
 **Proyecto:** EcoLogística Lima · **Corte:** 27/11/2026 · **Versión de entrega:** 1.0.0, revisión de evidencias 2. **Marco:** Scrum con gobierno predictivo.
 
-> **Actualización técnica, 29/11/2026.** Versión `feeb2b5` con CI, integración, Android, Green IT y despliegue aprobados; **248 pruebas unitarias web y 72 pruebas de navegador aprobadas**. Se corrigió la espera indefinida al acceder y se añadió pausa de las actualizaciones de Sostenibilidad. Los Sprints 1–4 siguen cerrados; ANA-26 conserva su revisión integral pendiente. El cron ya produjo ejecuciones reales, pero no acredita el SLA mensual ni respuestas siempre inferiores a 500 ms. Encuestas simuladas permitidas según el usuario; video fuera del encargo. [Resultados y límites](anexos/Validacion%20de%20conexion%2029nov.md).
+> **Actualización técnica final, 29/11/2026.** Versión `3cdcdf2` publicada y verificada; **256 pruebas web, 113 pruebas backend locales y 81 pruebas de navegador aprobadas**. Además, 90 comprobaciones de texto ampliado/espaciado en tres navegadores. Se incorporaron lectura accesible del reporte histórico, extensión explícita de sesión y mapas operables con teclado. Se conservan los límites de conformidad integral WCAG, SLA mensual y respuesta universal inferior a 500 ms. Encuestas simuladas permitidas según el usuario; video excluido. [Resultados y uso](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
 ## 1. Burndown Chart: Sprint 4 cerrado
 

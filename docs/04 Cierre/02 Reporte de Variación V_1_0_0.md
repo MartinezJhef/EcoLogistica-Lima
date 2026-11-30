@@ -10,7 +10,7 @@
 
 > **Naturaleza de los datos.** Pruebas, commits y despliegues: evidencia técnica real, actualizada al 27/11/2026. Horas, costos incurridos del escenario, EVM, curvas complementarias y ánimo: **datos simulados**, autorizados para este cierre. No acreditan pagos, opiniones, reuniones ni aprobación de interesados.
 
-> **Actualización técnica, 29/11/2026.** Versión `feeb2b5` con CI, integración, Android, Green IT y despliegue aprobados; **248 pruebas unitarias web y 72 pruebas de navegador aprobadas**. Se corrigió la espera indefinida al acceder y se añadió pausa de las actualizaciones de Sostenibilidad. Los Sprints 1–4 siguen cerrados; ANA-26 conserva su revisión integral pendiente. El cron ya produjo ejecuciones reales, pero no acredita el SLA mensual ni respuestas siempre inferiores a 500 ms. Encuestas simuladas permitidas según el usuario; video fuera del encargo. [Resultados y límites](anexos/Validacion%20de%20conexion%2029nov.md).
+> **Actualización técnica final, 29/11/2026.** Versión `3cdcdf2` publicada y verificada; **256 pruebas web, 113 pruebas backend locales y 81 pruebas de navegador aprobadas**. Además, 90 comprobaciones de texto ampliado/espaciado en tres navegadores. Se incorporaron lectura accesible del reporte histórico, extensión explícita de sesión y mapas operables con teclado. Se conservan los límites de conformidad integral WCAG, SLA mensual y respuesta universal inferior a 500 ms. Encuestas simuladas permitidas según el usuario; video excluido. [Resultados y uso](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
 ## 1. Variación de Cronograma
 
@@ -40,7 +40,7 @@ Conciliación del escenario: ahorro de herramientas/cloud S/ 2550.00 + reserva s
 
 | Resultados planificados | Resultados comprobados | Variación / causa raíz | Respuesta y responsable |
 |---|---|---|---|
-| Flujos integrados sin fallos en la aceptación definida | 248 pruebas unitarias web y 72 recorridos de navegador aprobados; 105 pruebas backend locales, capacidad/PostGIS e integración en CI; Android compilado. | Defectos de límite de listado, cierre de pedido, administración y calendario detectados y corregidos. | QA conserva pruebas de regresión; líder técnico exige CI verde antes de desplegar. |
+| Flujos integrados sin fallos en la aceptación definida | 256 pruebas unitarias web y 81 recorridos de navegador aprobados; 113 pruebas backend locales, capacidad/PostGIS e integración en CI; Android compilado. | Defectos de límite de listado, cierre de pedido, administración y calendario detectados y corregidos. | QA conserva pruebas de regresión; líder técnico exige CI verde antes de desplegar. |
 | Cobertura ≥80% | Workflows ejecutan umbral ≥80%; resultados aprobados. No se confunde tasa de éxito de pruebas con cobertura. | Cumplimiento de umbral del workflow; no se inventa porcentaje exacto distinto. | Mantener gate de cobertura. |
 | SUS ≥85 con participantes reales en acta | n humano = 0; cinco perfiles simulados, promedio 77.5. | Resultado real no evaluable; simulación 7.5 puntos bajo meta, sin equivalencia a aceptación. | Entregar los cinco casos simulados autorizados; la muestra real es opcional. La meta original ≥85 sigue sin alcanzarse con 77,5. |
 | Todas las respuestas <500 ms | Mediana de resumen 458.45 ms; 9/10 <500, máximo 500.91 ms; login supera meta. | Meta universal no acreditada; red, autenticación y plan gratuito influyen. | Perfilar y medir por endpoint en frío/caliente antes de contratar capacidad. |

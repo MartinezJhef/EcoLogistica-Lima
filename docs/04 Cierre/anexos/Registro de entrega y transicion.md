@@ -2,9 +2,7 @@
 
 # Registro de entrega y transición documental
 
-> **Actualización técnica del 29/11/2026.** [248 pruebas unitarias, 72 casos de navegador, correcciones de acceso y pausa del panel; despliegue y monitor comprobados](Validacion%20de%20conexion%2029nov.md). Se conservan los cortes anteriores y sus límites.
-
-> **Evidencia adicional del 28/11/2026.** [Resultados actuales de sesión, navegación, interfaz nativa de accesibilidad y disponibilidad](Cierre%20de%20validaciones%2028nov.md). 248 pruebas unitarias web, 60 casos de accesibilidad/sesión, 16 árboles nativos y tres verificaciones móviles adicionales aprobados. Jira ANA-26 sigue En curso; no se acredita conformidad integral WCAG ni SLA mensual. [CI y despliegue verificados](../evidencias/validacion-conexion-publicada-29nov.json).
+> **Actualización final de interfaces, 29/11/2026.** [256 pruebas web, 113 backend, 81 casos de navegador y 90 comprobaciones de texto; publicación verificada](Validacion%20final%20de%20interfaces%2029nov.md). Se conservan los resultados históricos y los límites de acreditación.
 
 **Proyecto:** EcoLogística Lima · **Fecha:** 27/11/2026 · **Tipo:** registro de preparación y verificación, no acta firmada por terceros.
 

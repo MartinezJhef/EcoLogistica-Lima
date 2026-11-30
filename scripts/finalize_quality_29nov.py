@@ -54,3 +54,6 @@ for name in ['Estado final del cierre Jira.md','Registro de entrega y transicion
         text=text.replace('evidencias/validacion-cierre-28nov.json','evidencias/validacion-conexion-publicada-29nov.json')
     write(path,text)
 print('Cierre técnico actualizado con la publicación verificada del 29/11; límites conservados.')
+if (EV/'validacion-auditoria-final-29nov.json').exists():
+    import runpy
+    runpy.run_path(str(ROOT/'scripts/finalize_audit_29nov.py'), run_name='__main__')

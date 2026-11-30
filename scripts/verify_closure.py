@@ -130,6 +130,8 @@ if (CLOSE/'evidencias/validacion-cierre-28nov.json').exists():
     release=json.loads((CLOSE/'evidencias/validacion-cierre-28nov.json').read_text(encoding='utf-8'))
     report=(CLOSE/'06 Reporte Final del Proyecto V_1_0_0.md').read_text(encoding='utf-8')
     latest=CLOSE/'evidencias/validacion-conexion-publicada-29nov.json'
+    if (CLOSE/'evidencias/validacion-auditoria-final-29nov.json').exists():
+        latest=CLOSE/'evidencias/validacion-auditoria-final-29nov.json'
     current=json.loads(latest.read_text(encoding='utf-8')) if latest.exists() else release
     check(f"Última versión funcional verificada: `{current['main']}`" in report,'El reporte final y la evidencia CI refieren versiones distintas')
     for name in release['required_workflow_names']:
@@ -155,6 +157,21 @@ if (CLOSE/'evidencias/validacion-conexion-publicada-29nov.json').exists():
     check(browser['commit']==latest['main'] and browser['passed']==72 and browser['failed']==0,'Pruebas de la publicación del 29nov inconsistentes')
     public=json.loads((CLOSE/'evidencias/verificacion-publica-conexion-29nov.json').read_text(encoding='utf-8'))
     check(public['result']=='PASS' and all(public['checks'].values()),'Publicación 29nov no comprobada en la web')
+if (CLOSE/'evidencias/validacion-auditoria-final-29nov.json').exists():
+    release=json.loads((CLOSE/'evidencias/validacion-auditoria-final-29nov.json').read_text(encoding='utf-8'))
+    for name in release['required_workflow_names']:
+        check(any(r['name']==name and r['conclusion']=='success' for r in release['runs']),f'Auditoría final sin aprobación de CI: {name}')
+    browser=json.loads((CLOSE/'evidencias/playwright-ci-81-29nov.json').read_text(encoding='utf-8'))
+    check(browser['commit']==release['main'] and browser['passed']==81 and browser['failed']==0,'Pruebas CI finales inconsistentes')
+    public=json.loads((CLOSE/'evidencias/verificacion-publica-auditoria-29nov.json').read_text(encoding='utf-8'))
+    check(public['result']=='PASS' and all(public['checks'].values()),'Auditoría final no comprobada en producción')
+    audit=json.loads((CLOSE/'evidencias/auditoria-final-interfaces-29nov.json').read_text(encoding='utf-8'))
+    check(audit['unit_frontend']['passed']==256 and audit['unit_backend']['passed']==113,'Conteo unitario final inconsistente')
+    check(audit['browser']['stats']['expected']==69 and audit['browser']['stats']['unexpected']==0,'Regresión local final incompleta')
+    for mode in ['resize','spacing']:
+        stats=audit['text_layout'][mode]['stats']
+        check(stats['expected']==45 and stats['unexpected']==stats['skipped']==stats['flaky']==0,f'Texto final incompleto: {mode}')
+    check(audit['integral_wcag_conformance_accredited'] is False,'Se declaró conformidad integral sin acreditación')
 tracked=subprocess.check_output(['git','ls-files'],cwd=ROOT,text=True).splitlines()
 for file in tracked:
     check(not re.search(r'(^|/)(node_modules|\.venv|venv|__pycache__|\.dart_tool)/|\.pyc$',file),f'Residuo rastreado: {file}')

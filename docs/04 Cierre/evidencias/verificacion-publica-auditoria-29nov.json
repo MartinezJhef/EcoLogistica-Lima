@@ -1,0 +1,31 @@
+{
+  "type": "REAL_PUBLIC_ASSET_AND_HEALTH_CHECK",
+  "time_utc": "2026-11-30T03:01:00.295824+00:00",
+  "web_status": 200,
+  "api_status": 200,
+  "assets": {
+    "main": "/assets/index-CxK3QcVm.js",
+    "css": "/assets/index-MlarjhoQ.css",
+    "routes": "RutasView-CaMOXDF-.js"
+  },
+  "checks": {
+    "page_titles": true,
+    "native_input_focus": true,
+    "vertical_flex_layout": true,
+    "keyboard_coordinate_alternative": true,
+    "session_recovery": true,
+    "role_module_search": true,
+    "session_mobile_layout": true,
+    "bounded_authentication": true,
+    "connection_retry": true,
+    "pending_connection_status": true,
+    "pause_updates": true,
+    "api_healthy": true,
+    "uncached_health": true,
+    "extend_session": true,
+    "stored_report_reader": true,
+    "textual_risk_information": true
+  },
+  "result": "PASS",
+  "scope": "Read-only HTTP asset and database-health verification; no production records created or modified."
+}

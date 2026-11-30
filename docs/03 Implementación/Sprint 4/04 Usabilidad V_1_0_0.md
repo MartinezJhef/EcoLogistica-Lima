@@ -2,8 +2,9 @@
 
 # 01. Usabilidad V_1_0_0
 
-> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
+> **Verificación final de interfaces, 29/11/2026.** [Resultados actuales: 81 pruebas de navegador, 90 comprobaciones de texto, reportes accesibles, teclado y extensión de sesión](../../04%20Cierre/anexos/Validacion%20final%20de%20interfaces%2029nov.md). Los resultados SUS conservan su procedencia simulada y promedio original.
 
+> **Modalidad de encuestas confirmada, 28/11/2026.** El usuario informa que el ingeniero permite encuestas simuladas. Se entregan cinco casos SUS como **resultados simulados**, media 77,5; este apartado no queda pendiente por falta de participantes reales. No cambia la meta original SUS ≥85 ni acredita aceptación humana. La autorización se limita a encuestas.
 
 ---
 
@@ -18,7 +19,7 @@
 | **Fecha de Elaboración** | 19 de noviembre de 2026 |
 | **Versión** | 1.0.0 |
 
---- 
+---
 <br><br>
 
 # Evaluación de usabilidad: evidencia técnica real y cuestionarios simulados
@@ -72,7 +73,6 @@ SUS utiliza diez ítems y Likert 1–5. El cuestionario completo y el protocolo 
 La sección siguiente conserva los perfiles ficticios, respuestas, cálculo paso a paso, promedio e interpretación del conjunto simulado.
 
 ### Ficha técnica del conjunto simulado
-
 
 Cinco perfiles ficticios, SIM01–SIM05, para demostrar el procesamiento de un cuestionario SUS. No se realizaron entrevistas ni se recogieron estas respuestas de personas. Muestra real: n = 0; casos simulados: 5. Los valores fueron construidos para el ejercicio y no acreditan el requisito de participantes de la rúbrica.
 
@@ -128,7 +128,6 @@ Se usa la escala curva Sauro–Lewis presentada por [MeasuringU, Understanding D
 | SIM04 | 85,0 | A+ |
 | SIM05 | 70,0 | C |
 | Promedio simulado | 77,5 | B+ |
-
 
 Actualización 20/11/2026: evidencia técnica real consolidada y diferenciada de los cuestionarios simulados.
 
