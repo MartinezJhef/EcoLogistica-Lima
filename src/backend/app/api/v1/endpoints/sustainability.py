@@ -110,3 +110,13 @@ def download(job_id: UUID, db: Session = Depends(get_db), user=Depends(analyst))
         raise HTTPException(409, 'El documento todavía no está disponible')
     return Response(job.document, media_type='application/pdf', headers={
         'Content-Disposition': f'attachment; filename="ecologistica-{job.id}.pdf"', 'Cache-Control': 'private, no-store'})
+
+
+@router.get('/reportes/{job_id}/contenido')
+def report_content(job_id: UUID, response: Response, db: Session = Depends(get_db), user=Depends(analyst)):
+    """Accessible web alternative using the same immutable snapshot as the PDF."""
+    job = owned_job(db, job_id, user)
+    if job.status != 'LISTO':
+        raise HTTPException(409, 'El documento todavía no está disponible')
+    response.headers['Cache-Control'] = 'private, no-store'
+    return {'id': job.id, 'tipo': job.kind, 'datos': job.data}

@@ -39,6 +39,10 @@ for (const [name,path,role] of scenarios) {
       await page.getByLabel('Posición actual por coordenadas, sin usar el mapa',{exact:true}).fill('-12.05,-77.05');
     }
     if(name==='cliente')await page.getByRole('button',{name:/preferencias/i}).first().click();
+    expect(await page.evaluate(()=>{
+      const counts=new Map<string,number>();document.querySelectorAll('[id]').forEach(node=>{if(node.id)counts.set(node.id,(counts.get(node.id)||0)+1);});
+      return [...counts].filter(([,count])=>count>1).map(([id])=>id);
+    }),'Duplicate document identifiers').toEqual([]);
     if(info.project.name==='chromium') {
       const cdp=await page.context().newCDPSession(page);
       const {nodes}=await cdp.send('Accessibility.getFullAXTree');
@@ -47,7 +51,8 @@ for (const [name,path,role] of scenarios) {
       const controls=visible.filter(node=>['button','textbox','combobox','spinbutton','searchbox'].includes(String(node.role?.value)));
       expect(controls.filter(node=>!node.name?.value),'Controles sin nombre en el árbol nativo').toEqual([]);
       await info.attach('native-accessibility-tree',{body:JSON.stringify({scenario:name,method:'Chromium platform accessibility tree; names and roles only, no input values',
-        controls:controls.map(node=>({role:node.role?.value,name:node.name?.value})),visibleHeadings:visible.filter(node=>node.role?.value==='heading').map(node=>node.name?.value)},null,2),contentType:'application/json'});
+        controls:controls.map(node=>({role:node.role?.value,name:node.name?.value})),visibleHeadings:visible.filter(node=>node.role?.value==='heading').map(node=>node.name?.value),
+        semantics:visible.filter(node=>['heading','table','row','columnheader','rowheader','cell','term','definition'].includes(String(node.role?.value))).map(node=>({role:node.role?.value,name:node.name?.value}))},null,2),contentType:'application/json'});
       await cdp.detach();
     }
     const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();

@@ -1,3 +1,4 @@
+import { escapeHtml, labelMapMarker, localizeMap } from '../utils/mapContent';
 import { AccessibleDialog } from '../components/AccessibleDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import L from 'leaflet';
@@ -35,7 +36,6 @@ import {
 import { usePagination } from '../hooks/usePagination';
 import { Pagination } from '../components/Pagination';
 
-const escapeHtml = (text: unknown) => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] || c));
 
 interface ToastInfo {
   id: string;
@@ -62,6 +62,7 @@ export const RutasView: React.FC = () => {
   const [motivoReopt, setMotivoReopt] = useState<string>('CANCELACION_CLIENTE_VENTANA_CERRADA');
   const [evitarRiesgoActivo, setEvitarRiesgoActivo] = useState<boolean>(false);
   const [modoMarcado, setModoMarcado] = useState<'incidencia' | 'posicion' | null>(null);
+  const modoMarcadoRef=useRef(modoMarcado);modoMarcadoRef.current=modoMarcado;
   const primerPunto = useRef<L.LatLng | null>(null);
   const [minutosTranscurridos, setMinutosTranscurridos] = useState(0);
   const [conduccionContinua, setConduccionContinua] = useState(0);
@@ -121,18 +122,26 @@ export const RutasView: React.FC = () => {
   };
 
   // Inicializar o actualizar mapa de Leaflet
+  useEffect(()=>{
+    const dismissTooltips=(event:KeyboardEvent)=>{
+      if(event.key!=='Escape')return;
+      leafletMapRef.current?.closePopup();
+    };
+    window.addEventListener('keydown',dismissTooltips);
+    return ()=>window.removeEventListener('keydown',dismissTooltips);
+  },[]);
   useEffect(() => {
     if (mapFallback || !mapContainerRef.current) return;
 
     try {
       if (!leafletMapRef.current) {
         // Centro inicial: Lima Metropolitana (-12.0450, -77.0600)
-        const map = L.map(mapContainerRef.current, {
+        const map = localizeMap(L.map(mapContainerRef.current, {
           center: [-12.0450, -77.0600],
           zoom: 12,
           zoomControl: true,
           attributionControl: true
-        });
+        }));
 
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
@@ -177,6 +186,13 @@ export const RutasView: React.FC = () => {
     const map = leafletMapRef.current;
     const group = layersGroupRef.current;
     if (!map || !group) return;
+    const attachMapInformation=(layer:L.Polygon,content:string)=>{
+      layer.on('click',(event:L.LeafletMouseEvent)=>{
+        if(modoMarcadoRef.current)return;
+        L.popup({maxWidth:240}).setLatLng(event.latlng).setContent(content).openOn(map);
+      });
+      return layer;
+    };
 
     group.clearLayers();
     const bounds = L.latLngBounds([]);
@@ -196,10 +212,7 @@ export const RutasView: React.FC = () => {
           dashArray: isZBE ? '6, 6' : undefined
         });
 
-        polygon.bindTooltip(
-          `<strong>${escapeHtml(z.nombre)}</strong><br/><em>${escapeHtml(z.motivo)}</em><br/>Nivel: ${z.nivel_peligro}`,
-          { sticky: true }
-        );
+        attachMapInformation(polygon,`<strong>${escapeHtml(z.nombre)}</strong><br/><em>${escapeHtml(z.motivo)}</em><br/>Nivel: ${escapeHtml(z.nivel_peligro)}`);
         group.addLayer(polygon);
       });
     }
@@ -263,17 +276,17 @@ export const RutasView: React.FC = () => {
           iconAnchor: [16, 16]
         });
 
-        const marker = L.marker([lat, lng], { icon: customIcon });
+        const marker = labelMapMarker(L.marker([lat, lng], { icon: customIcon }), `Parada ${tramo.orden_secuencia}: ${tramo.tipo_parada}. ${tramo.descripcion || "Sin descripción"}`);
         marker.bindPopup(`
           <div style="font-family: inherit; font-size: 13px; line-height: 1.45;">
             <div style="font-weight: 700; color: #2D3A2E; margin-bottom: 4px;">
-              Parada #${tramo.orden_secuencia}: ${tramo.tipo_parada}
+              Parada #${escapeHtml(tramo.orden_secuencia)}: ${escapeHtml(tramo.tipo_parada)}
             </div>
             <div style="color: #4A5568; margin-bottom: 6px;">
-              ${tramo.descripcion || 'Sin descripción'}
+              ${escapeHtml(tramo.descripcion || 'Sin descripción')}
             </div>
             <div style="font-size: 11px; color: #718096;">
-              Distancia: <strong>${tramo.distancia_tramo_km} km</strong> | Tiempo: <strong>${tramo.tiempo_estimado_min} min</strong>
+              Distancia: <strong>${escapeHtml(tramo.distancia_tramo_km)} km</strong> | Tiempo: <strong>${escapeHtml(tramo.tiempo_estimado_min)} min</strong>
             </div>
             ${tramo.alerta_zona_riesgo ? `
               <div style="margin-top: 6px; padding: 4px 8px; border-radius: 6px; background: #FEE2E2; color: #991B1B; font-size: 11px; font-weight: 600;">
@@ -295,9 +308,9 @@ export const RutasView: React.FC = () => {
         } catch { /* Legacy routes without verified road geometry retain their stop markers. */ }
       });
       (rutaSeleccionada.incidencias || []).forEach(i => {
-        group.addLayer(L.polygon(i.poligono.map(([lng, lat]) => [lat, lng] as L.LatLngTuple),
-          { color: i.cierre ? '#dc2626' : '#d97706', fillOpacity: 0.25 })
-          .bindTooltip(`${i.descripcion}: ${i.cierre ? 'vía cerrada' : `demora reportada ${i.demora_minutos} min`}`));
+        group.addLayer(attachMapInformation(L.polygon(i.poligono.map(([lng, lat]) => [lat, lng] as L.LatLngTuple),
+          { color: i.cierre ? '#dc2626' : '#d97706', fillOpacity: 0.25 }),
+          `${escapeHtml(i.descripcion)}: ${i.cierre ? 'vía cerrada' : `demora reportada ${escapeHtml(i.demora_minutos)} min`}`));
       });
       if (bounds.isValid()) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
     }
@@ -542,6 +555,11 @@ export const RutasView: React.FC = () => {
       </div>
 
       {/* Tarjetas KPI y Métricas de CodeCarbon */}
+      {(zonasRiesgo.length>0 || !!rutaSeleccionada?.incidencias?.length) && <details style={{marginBottom:16,lineHeight:1.6}}>
+        <summary>Zonas de riesgo e incidencias: descripción textual</summary>
+        <ul>{zonasRiesgo.map(zone=><li key={zone.zona_id}><strong>{zone.nombre}</strong>: {zone.motivo}. Nivel: {zone.nivel_peligro}.</li>)}</ul>
+        <ul>{rutaSeleccionada?.incidencias?.map((incident,index)=><li key={index}>{incident.descripcion}: {incident.cierre?'vía cerrada':`demora reportada de ${incident.demora_minutos} minutos`}.</li>)}</ul>
+      </details>}
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -894,7 +912,7 @@ export const RutasView: React.FC = () => {
           </div>
 
           {/* Secuencia Detallada de Paradas con Descanso Técnico por Fatiga (Ley N° 30224) */}
-          <div style={{
+          <div tabIndex={0} role="region" aria-label="Itinerario secuencial de la ruta" style={{
             background: '#FFFFFF',
             padding: '1.15rem',
             borderRadius: '14px',

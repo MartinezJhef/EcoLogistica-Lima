@@ -2,6 +2,76 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { setupAudit } from './audit-fixtures';
 
+test('mapas: nombres accesibles, texto de API sin ejecutar y ayuda descartable',async({page})=>{
+  await setupAudit(page,'ADMIN');
+  const business='Empresa <img src=x onerror="window.badMarker=true">';
+  await page.route('**/api/v1/clientes**',route=>route.fulfill({json:[{cliente_id:'map-client',tipo_documento:'RUC',numero_documento:'20000000001',razon_social:business,telefono:'999999999',direccion:'Dirección de prueba',distrito:'Lima',latitud:-12.05,longitud:-77.05,tipo_comercio:'BODEGA',ventana_entrega_inicio:'08:00',ventana_entrega_fin:'18:00',restriccion_acceso:'LIBRE_ACCESO',estado:'ACTIVO'}]}));
+  await page.goto('/clientes');
+  await page.getByRole('button',{name:/Mapa de Puntos de Entrega/}).click();
+  const marker=page.getByRole('button',{name:`Cliente ${business}`,exact:true});await expect(marker).toBeVisible();
+  await marker.focus();await page.keyboard.press('Enter');
+  await expect(marker.locator('div').first()).toHaveAttribute('style',/scale\(1\.2\)/);
+  await expect(marker).toBeFocused();
+  await expect(page.locator('.leaflet-popup-content')).toHaveCount(1);
+  await expect(page.locator('.leaflet-popup-content')).toContainText(business);
+  await expect(page.locator('.leaflet-popup-content img,.custom-client-marker img')).toHaveCount(0);
+  expect(await page.evaluate(()=>Boolean((window as any).badMarker))).toBe(false);
+  await page.route('**/api/v1/rutas/zonas-riesgo',route=>route.fulfill({json:[{zona_id:'map-zone',nombre:'Zona de prueba',motivo:'Aviso <img src=x onerror="window.badMarker=true">',nivel_peligro:'ALTO',poligono_coordenadas:[[-77.051,-12.049],[-77.049,-12.049],[-77.049,-12.051],[-77.051,-12.051]],activa:true}]}));
+  await page.goto('/rutas');
+  const description=page.getByText('Zonas de riesgo e incidencias: descripción textual',{exact:true});await description.focus();await page.keyboard.press('Enter');
+  await expect(page.getByText('Zona de prueba',{exact:true})).toBeVisible();
+  const zone=page.locator('.leaflet-overlay-pane path.leaflet-interactive').first();await zone.scrollIntoViewIfNeeded();
+  const bounds=await zone.boundingBox();expect(bounds).not.toBeNull();
+  await page.mouse.click(bounds!.x+3,bounds!.y+3);
+  const information=page.locator('.leaflet-popup-content');await expect(information).toBeVisible();await expect(information.locator('img')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Cerrar información del mapa',exact:true})).toBeVisible();
+  await page.keyboard.press('Escape');await expect(information).toHaveCount(0);
+  expect(await page.evaluate(()=>Boolean((window as any).badMarker))).toBe(false);
+});
+
+test('sesión vigente: permite extender con una acción simple y conserva el borrador',async({page})=>{
+  await setupAudit(page,'CLIENTE');await page.clock.install();
+  const expires=Math.floor(Date.now()/1000)+120;
+  await page.addInitScript(({expires})=>localStorage.setItem('ecologistica_access_token',btoa(JSON.stringify({exp:expires}))+'.controlled'),{expires});
+  let renewals=0,writes=0;
+  page.on('request',request=>{if(request.method()!=='GET' && request.url().includes('/mobile/'))writes++;});
+  await page.route('**/api/v1/auth/renovar',route=>{
+    renewals++;
+    return route.fulfill({json:{access_token:btoa(JSON.stringify({exp:expires+28800}))+'.controlled',usuario:{usuario_id:'audit-user',email:'audit@example.test',nombre_completo:'Auditoría de interfaz',rol:'CLIENTE',estado:'ACTIVO',permisos:[]}}});
+  });
+  await page.goto('/pedidos');await page.getByRole('button',{name:/Editar preferencias/}).click();
+  const draft=page.getByLabel('Referencia de entrega',{exact:true});await draft.fill('Borrador conservado al extender');
+  await page.clock.runFor(31000);
+  const warning=page.getByRole('dialog',{name:'Continuar la sesión'});await expect(warning).toBeVisible();
+  await warning.getByRole('button',{name:'Extender sesión',exact:true}).focus();await page.keyboard.press('Enter');
+  await expect(warning).toHaveCount(0);await expect(draft).toHaveValue('Borrador conservado al extender');
+  await expect(draft).toBeFocused();expect(renewals).toBe(1);expect(writes).toBe(0);
+  const claim=await page.evaluate(()=>JSON.parse(atob(localStorage.getItem('ecologistica_access_token')!.split('.')[0])).exp);
+  expect(claim).toBe(expires+28800);
+});
+
+test('reporte histórico: alternativa estructurada, privada y navegable con teclado',async({page},info)=>{
+  await setupAudit(page,'ADMIN');
+  await page.route('**/api/v1/reportes',route=>route.fulfill({json:[{id:'stored-report',estado:'LISTO',tipo:'REPORTE',desde:'2026-06-01',hasta:'2026-06-01'}]}));
+  await page.route('**/api/v1/reportes/stored-report/contenido',route=>route.fulfill({json:{id:'stored-report',tipo:'REPORTE',datos:{desde:'2026-06-01',hasta:'2026-06-01',totales:{rutas:1,co2_kg:45,costo_pen:200},detalle:[{ruta_id:'ruta-historica',parametros:{config:{fuente:'Fuente histórica conservada'}}}]}}}));
+  await page.goto('/sostenibilidad');
+  const trigger=page.getByRole('button',{name:'Leer reporte accesible del 2026-06-01 al 2026-06-01',exact:true});
+  await trigger.focus();await page.keyboard.press('Enter');
+  const dialog=page.getByRole('dialog',{name:'Reporte accesible'});
+  await expect(dialog).toContainText('Fuente histórica conservada');await expect(dialog).toContainText('200');
+  await expect(dialog.locator('dl').first()).toBeVisible();
+  const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();expect(result.violations).toEqual([]);
+  await page.setViewportSize({width:320,height:800});
+  await dialog.evaluate(node=>{
+    const sizes=Array.from(node.querySelectorAll<HTMLElement>('*')).map(element=>({element,size:parseFloat(getComputedStyle(element).fontSize)}));
+    sizes.forEach(({element,size})=>{element.style.fontSize=String(size*2)+'px';});
+  });
+  expect(await dialog.getByRole('button').evaluate(node=>{const rect=node.getBoundingClientRect();return rect.left>=0 && rect.right<=innerWidth+1;})).toBe(true);
+  await info.attach('reporte-accesible',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await page.keyboard.press('Escape');await expect(dialog).toHaveCount(0);await expect(trigger).toBeFocused();
+  await expect(page.getByRole('button',{name:'Descargar PDF',exact:true})).toBeVisible();
+});
+
 test('sostenibilidad: pausa los cambios automáticos, permite consulta manual y reanuda con teclado',async({page},info)=>{
   await setupAudit(page,'ADMIN');await page.clock.install();let reads=0;
   await page.route('**/api/v1/analitica/resumen**',route=>{

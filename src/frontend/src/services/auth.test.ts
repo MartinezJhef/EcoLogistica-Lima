@@ -63,6 +63,20 @@ describe('Servicio de Autenticación: AuthService', () => {
     await expect(AuthService.login('audit@example.test','no-publicar')).rejects.toThrow('sesión incompleta');
     expect(localStorage.getItem('ecologistica_access_token')).toBeNull();expect(AuthService.getUser()).toBeNull();
   });
+  it('extends an active session explicitly using only its bearer token',async()=>{
+    const user=CUENTAS_PREDEFINIDAS[0];localStorage.setItem('ecologistica_access_token','valid-old-token');
+    const fetch=vi.fn().mockResolvedValue({ok:true,status:200,json:async()=>({access_token:'renewed-token',usuario:user})});globalThis.fetch=fetch;
+    expect(await AuthService.extendSession()).toEqual(user);
+    expect(fetch).toHaveBeenCalledTimes(1);expect(fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer valid-old-token');
+    expect(fetch.mock.calls[0][1].body).toBeUndefined();expect(localStorage.getItem('ecologistica_access_token')).toBe('renewed-token');
+  });
+  it('does not extend missing or rejected sessions and clears a rejected token',async()=>{
+    globalThis.fetch=vi.fn();await expect(AuthService.extendSession()).rejects.toThrow('sesión terminó');expect(fetch).not.toHaveBeenCalled();
+    AuthService.setUser(CUENTAS_PREDEFINIDAS[0]);localStorage.setItem('ecologistica_access_token','expired-token');
+    vi.mocked(fetch).mockResolvedValue({status:401,ok:false} as Response);
+    await expect(AuthService.extendSession()).rejects.toThrow('sesión terminó');expect(AuthService.getUser()).toBeNull();
+    expect(localStorage.getItem('ecologistica_access_token')).toBeNull();
+  });
   it('también limita la espera si el servidor envía cabeceras pero deja el cuerpo pendiente',async()=>{
     vi.useFakeTimers();
     globalThis.fetch=vi.fn().mockImplementation((_url,options)=>Promise.resolve({ok:true,json:()=>new Promise((_resolve,reject)=>{

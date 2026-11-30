@@ -1,3 +1,4 @@
+import { escapeHtml } from './mapContent';
 import L from 'leaflet';
 import { Conductor } from '../services/api';
 
@@ -109,12 +110,18 @@ export const SVG_MINI_PIN = `
 /**
  * Crea el icono Leaflet de la Bandera de Meta / Llegada
  */
+let flagSequence=0;
+function finishFlagSvg(): string {
+  const suffix=String(++flagSequence);
+  return SVG_BANDERA_LLEGADA.replace(/flagWavyCloth/g,'flagWavyCloth-'+suffix).replace(/flagClipPath/g,'flagClipPath-'+suffix);
+}
+
 export const crearIconoBanderaLlegada = (titulo: string = 'Punto de Entrega') => {
   return L.divIcon({
     className: 'custom-flag-marker',
     html: `
       <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;">
-        ${SVG_BANDERA_LLEGADA}
+        ${finishFlagSvg()}
         <div style="
           margin-top:-6px;
           margin-left:-2px;
@@ -133,7 +140,7 @@ export const crearIconoBanderaLlegada = (titulo: string = 'Punto de Entrega') =>
           gap:4px;
         ">
           <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FEE11A;"></span>
-          ${titulo}
+          ${escapeHtml(titulo)}
         </div>
       </div>
     `,
@@ -205,7 +212,7 @@ export const crearIconoCasaOrigen = (titulo: string = 'Origen (Casa Despacho)') 
           gap:4px;
         ">
           <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#FEE11A;"></span>
-          ${titulo}
+          ${escapeHtml(titulo)}
         </div>
       </div>
     `,
@@ -260,7 +267,7 @@ export const crearIconoVehiculoConductor = (conductor: Conductor, esSeleccionado
           gap:3px;
         ">
           <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${color};"></span>
-          ${primerNombre} ${primerApellido.charAt(0)}.
+          ${escapeHtml(primerNombre)} ${escapeHtml(primerApellido.charAt(0))}.
         </div>
       </div>
     `,

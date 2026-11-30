@@ -12,6 +12,15 @@ describe('Reidentificación sin perder formularios',()=>{
     const callbacks={onResume:vi.fn(),onExit:vi.fn(),onPostpone:vi.fn()};
     render(<SessionRecovery user={user} expired={expired} {...callbacks}/>);return callbacks;
   }
+  it('extends the warning with one action, without requiring the password field',async()=>{
+    vi.spyOn(AuthService,'extendSession').mockResolvedValue(user);
+    const callbacks=show(false);fireEvent.click(screen.getByRole('button',{name:'Extender sesión'}));
+    await waitFor(()=>expect(callbacks.onResume).toHaveBeenCalledWith(user));
+    expect(screen.getByLabelText('Contraseña para continuar')).toHaveValue('');
+  });
+  it('never offers extension after expiry',()=>{
+    show(true);expect(screen.queryByRole('button',{name:'Extender sesión'})).not.toBeInTheDocument();
+  });
   it('lee solo la expiración para el aviso, sin aceptar un token como autorización',()=>{
     expect(sessionExpiresAt(null)).toBeNull();expect(sessionExpiresAt('invalid')).toBeNull();
     expect(sessionExpiresAt(btoa(JSON.stringify({exp:100}))+'.unverified')).toBe(100000);

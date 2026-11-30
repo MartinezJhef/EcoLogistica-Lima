@@ -1,3 +1,4 @@
+import { escapeHtml, labelMapMarker, localizeMap } from '../utils/mapContent';
 import { AccessibleDialog } from '../components/AccessibleDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import { usePagination } from '../hooks/usePagination';
@@ -125,12 +126,12 @@ export function ConductoresView() {
       if (!mapContainerRef.current) return;
 
       if (!mapInstanceRef.current) {
-        const map = L.map(mapContainerRef.current, {
+        const map = localizeMap(L.map(mapContainerRef.current, {
           center: [-12.046374, -77.042793],
           zoom: 12,
           zoomControl: false,
           scrollWheelZoom: true
-        });
+        }));
 
         L.control.zoom({ position: 'bottomright' }).addTo(map);
 
@@ -153,9 +154,9 @@ export function ConductoresView() {
             flagMarkerRef.current.setLatLng(e.latlng);
             flagMarkerRef.current.setIcon(crearIconoBanderaLlegada('Punto de Llegada'));
           } else {
-            flagMarkerRef.current = L.marker(e.latlng, {
+            flagMarkerRef.current = labelMapMarker(L.marker(e.latlng, {
               icon: crearIconoBanderaLlegada('Punto de Llegada')
-            }).addTo(map);
+            }), "Destino del conductor").addTo(map);
           }
 
           flagMarkerRef.current.bindPopup(`
@@ -164,7 +165,7 @@ export function ConductoresView() {
                 ${SVG_MINI_FLAG} Punto de Llegada / Entrega
               </div>
               <div style="font-size:0.75rem;color:#556B2F;margin-bottom:4px;">
-                Coordenadas GPS: [${latClean}, ${lngClean}]
+                Coordenadas GPS: [${escapeHtml(latClean)}, ${escapeHtml(lngClean)}]
               </div>
               <div style="font-size:0.72rem;color:#596A46;">
                 Punto de destino marcado con Bandera a Cuadros SVG.
@@ -218,27 +219,27 @@ export function ConductoresView() {
         conductores.forEach(c => {
           if (c.latitud_origen && c.longitud_origen) {
             const isSelected = conductorSeleccionado?.conductor_id === c.conductor_id;
-            const vMarker = L.marker([c.latitud_origen, c.longitud_origen], {
+            const vMarker = labelMapMarker(L.marker([c.latitud_origen, c.longitud_origen], {
               icon: crearIconoVehiculoConductor(c, isSelected)
-            });
+            }), `Conductor ${c.nombres} ${c.apellidos}`);
 
             vMarker.bindPopup(`
               <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-width:240px;padding:4px;">
                 <div style="font-size:0.75rem;font-weight:700;color:#556B2F;text-transform:uppercase;margin-bottom:2px;display:flex;align-items:center;gap:4px;">
-                  ${SVG_MINI_CAR} Conductor · ${c.estado}
+                  ${SVG_MINI_CAR} Conductor · ${escapeHtml(c.estado)}
                 </div>
                 <div style="font-size:0.92rem;font-weight:700;color:#2D3A2E;margin-bottom:2px;">
-                  ${c.nombres} ${c.apellidos}
+                  ${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}
                 </div>
                 <div style="font-size:0.75rem;color:#596A46;margin-bottom:6px;display:flex;align-items:center;gap:4px;">
-                  ${SVG_MINI_PIN} Base Fija: ${c.direccion_origen || 'Lima Metropolitana'}
+                  ${SVG_MINI_PIN} Base Fija: ${escapeHtml(c.direccion_origen || 'Lima Metropolitana')}
                 </div>
                 <div style="display:flex;gap:4px;font-size:0.7rem;margin-bottom:6px;">
-                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Brevete: ${c.licencia}</span>
-                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Jornada: ${c.horas_conduccion_hoy} h / 8h</span>
+                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Brevete: ${escapeHtml(c.licencia)}</span>
+                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Jornada: ${escapeHtml(c.horas_conduccion_hoy)} h / 8h</span>
                 </div>
                 <div style="font-size:0.72rem;color:#556B2F;font-weight:600;">
-                  Teléfono: ${c.telefono}
+                  Teléfono: ${escapeHtml(c.telefono)}
                 </div>
               </div>
             `);
@@ -254,9 +255,9 @@ export function ConductoresView() {
 
       // Si existe un punto de llegada fijado y no está en el mapa, añadirlo
       if (puntoLlegada && mapInstanceRef.current && !flagMarkerRef.current) {
-        flagMarkerRef.current = L.marker([puntoLlegada.lat, puntoLlegada.lng], {
+        flagMarkerRef.current = labelMapMarker(L.marker([puntoLlegada.lat, puntoLlegada.lng], {
           icon: crearIconoBanderaLlegada('Punto de Llegada')
-        }).addTo(mapInstanceRef.current);
+        }), "Destino del conductor").addTo(mapInstanceRef.current);
       }
 
       if (mapInstanceRef.current) {
@@ -675,7 +676,7 @@ export function ConductoresView() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '0.6rem', overflowX: 'auto', paddingBottom: '0.35rem' }}>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', paddingBottom: '0.35rem' }}>
               {conductores.map(c => {
                 const isSelected = conductorSeleccionado?.conductor_id === c.conductor_id;
                 const statusColor = c.estado === 'DISPONIBLE' ? '#556B2F' : c.estado === 'EN_RUTA' ? '#885318' : '#D64541';
@@ -694,10 +695,11 @@ export function ConductoresView() {
                       background: isSelected ? '#EBF1E6' : '#FFFFFF',
                       cursor: 'pointer',
                       textAlign: 'left',
-                      whiteSpace: 'nowrap',
+                      whiteSpace: 'normal',
                       boxShadow: isSelected ? '0 2px 8px rgba(85, 107, 47, 0.2)' : 'none',
                       transition: 'all 0.15s ease',
-                      flexShrink: 0
+                      flex: '1 1 200px',
+                      maxWidth: '100%'
                     }}
                   >
                     <div style={{ width: '28px', height: '28px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

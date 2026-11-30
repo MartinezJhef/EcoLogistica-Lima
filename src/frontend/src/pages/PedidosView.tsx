@@ -1,3 +1,4 @@
+import { escapeHtml, labelMapMarker, localizeMap } from '../utils/mapContent';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   PackageCheck, Plus, MapPin, AlertCircle, Clock, Weight,
@@ -389,12 +390,12 @@ export function PedidosView() {
       if (!mapContainerRef.current) return;
 
       if (!mapInstanceRef.current) {
-        const map = L.map(mapContainerRef.current, {
+        const map = localizeMap(L.map(mapContainerRef.current, {
           center: [-12.046374, -77.042793],
           zoom: 12,
           zoomControl: false,
           scrollWheelZoom: true
-        });
+        }));
 
         L.control.zoom({ position: 'bottomright' }).addTo(map);
 
@@ -414,14 +415,14 @@ export function PedidosView() {
 
         // Marcadores iniciales de Origen (Casa) y Destino (Bandera Meta)
         if (origenLat && origenLng && !markerPuntoARef.current) {
-          markerPuntoARef.current = L.marker([origenLat, origenLng], {
+          markerPuntoARef.current = labelMapMarker(L.marker([origenLat, origenLng], {
             icon: crearIconoCasaOrigen('Origen (Casa Despacho)')
-          }).addTo(map);
+          }), "Origen seleccionado").addTo(map);
         }
         if (latitud && longitud && !markerPuntoBRef.current) {
-          markerPuntoBRef.current = L.marker([latitud, longitud], {
+          markerPuntoBRef.current = labelMapMarker(L.marker([latitud, longitud], {
             icon: crearIconoBanderaLlegada('Destino (Meta Final)')
-          }).addTo(map);
+          }), "Destino seleccionado").addTo(map);
         }
         if (origenLat && origenLng && latitud && longitud && !routeLineRef.current) {
           routeLineRef.current = L.polyline([
@@ -454,9 +455,9 @@ export function PedidosView() {
               markerPuntoARef.current.setLatLng(e.latlng);
               markerPuntoARef.current.setIcon(crearIconoCasaOrigen('Origen (Casa Despacho)'));
             } else {
-              markerPuntoARef.current = L.marker(e.latlng, {
+              markerPuntoARef.current = labelMapMarker(L.marker(e.latlng, {
                 icon: crearIconoCasaOrigen('Origen (Casa Despacho)')
-              }).addTo(map);
+              }), "Origen seleccionado").addTo(map);
             }
 
             markerPuntoARef.current.bindPopup(`
@@ -465,10 +466,10 @@ export function PedidosView() {
                   ${SVG_MINI_HOUSE} Origen (Casa de Despacho)
                 </div>
                 <div style="font-size:0.75rem;color:#2D3A2E;margin-bottom:2px;font-weight:600;">
-                  ${nuevaDir}
+                  ${escapeHtml(nuevaDir)}
                 </div>
                 <div style="font-size:0.72rem;color:#596A46;margin-bottom:4px;">
-                  GPS Origen: [${latFija}, ${lngFija}]
+                  GPS Origen: [${escapeHtml(latFija)}, ${escapeHtml(lngFija)}]
                 </div>
                 <div style="font-size:0.7rem;color:#556B2F;background:#EBF1E6;padding:2px 5px;border-radius:4px;border:1px solid #CAD3BD;">
                   Dirección de Origen transferida al formulario.
@@ -493,9 +494,9 @@ export function PedidosView() {
               markerPuntoBRef.current.setLatLng(e.latlng);
               markerPuntoBRef.current.setIcon(crearIconoBanderaLlegada('Destino (Meta Final)'));
             } else {
-              markerPuntoBRef.current = L.marker(e.latlng, {
+              markerPuntoBRef.current = labelMapMarker(L.marker(e.latlng, {
                 icon: crearIconoBanderaLlegada('Destino (Meta Final)')
-              }).addTo(map);
+              }), "Destino seleccionado").addTo(map);
             }
 
             markerPuntoBRef.current.bindPopup(`
@@ -504,10 +505,10 @@ export function PedidosView() {
                   ${SVG_MINI_FLAG} Destino (Meta Final)
                 </div>
                 <div style="font-size:0.75rem;color:#885318;margin-bottom:2px;font-weight:600;">
-                  ${nuevaDir}
+                  ${escapeHtml(nuevaDir)}
                 </div>
                 <div style="font-size:0.72rem;color:#596A46;margin-bottom:4px;">
-                  GPS Destino: [${latFija}, ${lngFija}]
+                  GPS Destino: [${escapeHtml(latFija)}, ${escapeHtml(lngFija)}]
                 </div>
                 <div style="font-size:0.7rem;color:#2D3A2E;background:#F5F4EE;padding:2px 5px;border-radius:4px;border:1px solid #CAD3BD;">
                   Dirección de Destino transferida al formulario.
@@ -565,27 +566,27 @@ export function PedidosView() {
         conductores.forEach(c => {
           if (c.latitud_origen && c.longitud_origen) {
             const isSelected = conductorSeleccionado?.conductor_id === c.conductor_id;
-            const vMarker = L.marker([c.latitud_origen, c.longitud_origen], {
+            const vMarker = labelMapMarker(L.marker([c.latitud_origen, c.longitud_origen], {
               icon: crearIconoVehiculoConductor(c, isSelected)
-            });
+            }), `Conductor ${c.nombres} ${c.apellidos}`);
 
             vMarker.bindPopup(`
               <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-width:230px;padding:4px;">
                 <div style="font-size:0.75rem;font-weight:700;color:#556B2F;text-transform:uppercase;margin-bottom:2px;display:flex;align-items:center;gap:4px;">
-                  ${SVG_MINI_CAR} Conductor · ${c.estado}
+                  ${SVG_MINI_CAR} Conductor · ${escapeHtml(c.estado)}
                 </div>
                 <div style="font-size:0.92rem;font-weight:700;color:#2D3A2E;margin-bottom:2px;">
-                  ${c.nombres} ${c.apellidos}
+                  ${escapeHtml(c.nombres)} ${escapeHtml(c.apellidos)}
                 </div>
                 <div style="font-size:0.75rem;color:#596A46;margin-bottom:6px;display:flex;align-items:center;gap:4px;">
-                  ${SVG_MINI_PIN} Base Fija: ${c.direccion_origen || 'Lima Metropolitana'}
+                  ${SVG_MINI_PIN} Base Fija: ${escapeHtml(c.direccion_origen || 'Lima Metropolitana')}
                 </div>
                 <div style="display:flex;gap:4px;font-size:0.7rem;margin-bottom:6px;">
-                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Brevete: ${c.licencia}</span>
-                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Jornada: ${c.horas_conduccion_hoy} h</span>
+                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Brevete: ${escapeHtml(c.licencia)}</span>
+                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Jornada: ${escapeHtml(c.horas_conduccion_hoy)} h</span>
                 </div>
                 <div style="font-size:0.72rem;color:#556B2F;font-weight:600;">
-                  Teléfono: ${c.telefono}
+                  Teléfono: ${escapeHtml(c.telefono)}
                 </div>
               </div>
             `);
@@ -629,9 +630,9 @@ export function PedidosView() {
       if (mapInstanceRef.current) {
         if (origenLat && origenLng) {
           if (!markerPuntoARef.current) {
-            markerPuntoARef.current = L.marker([origenLat, origenLng], {
+            markerPuntoARef.current = labelMapMarker(L.marker([origenLat, origenLng], {
               icon: crearIconoCasaOrigen('Origen (Casa Despacho)')
-            }).addTo(mapInstanceRef.current);
+            }), "Origen seleccionado").addTo(mapInstanceRef.current);
           } else {
             markerPuntoARef.current.setLatLng([origenLat, origenLng]);
           }
@@ -639,9 +640,9 @@ export function PedidosView() {
 
         if (latitud && longitud) {
           if (!markerPuntoBRef.current) {
-            markerPuntoBRef.current = L.marker([latitud, longitud], {
+            markerPuntoBRef.current = labelMapMarker(L.marker([latitud, longitud], {
               icon: crearIconoBanderaLlegada('Destino (Meta Final)')
-            }).addTo(mapInstanceRef.current);
+            }), "Destino seleccionado").addTo(mapInstanceRef.current);
           } else {
             markerPuntoBRef.current.setLatLng([latitud, longitud]);
           }
@@ -673,25 +674,25 @@ export function PedidosView() {
         markersLayerRef.current.clearLayers();
         pedidos.forEach(p => {
           const color = p.prioridad === 'URGENTE' ? '#D64541' : p.prioridad === 'ALTA' ? '#885318' : '#556B2F';
-          const marker = L.marker([p.latitud, p.longitud], {
+          const marker = labelMapMarker(L.marker([p.latitud, p.longitud], {
             icon: L.divIcon({
               className: 'custom-pin',
               html: `<div style="background:${color};width:14px;height:14px;border-radius:50%;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
               iconSize: [14, 14],
               iconAnchor: [7, 7]
             })
-          });
+          }), `Pedido ${p.codigo_seguimiento}: ${p.cliente_nombre}`);
 
           marker.bindPopup(`
             <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-width:210px;padding:4px;">
-              <div style="font-weight:700;color:#556B2F;font-size:0.85rem;margin-bottom:2px;">${p.codigo_seguimiento}</div>
-              <div style="font-weight:600;font-size:0.85rem;color:#2D3A2E;margin-bottom:4px;">${p.cliente_nombre}</div>
-              <div style="font-size:0.75rem;color:#596A46;margin-bottom:6px;">${p.direccion_destino}</div>
+              <div style="font-weight:700;color:#556B2F;font-size:0.85rem;margin-bottom:2px;">${escapeHtml(p.codigo_seguimiento)}</div>
+              <div style="font-weight:600;font-size:0.85rem;color:#2D3A2E;margin-bottom:4px;">${escapeHtml(p.cliente_nombre)}</div>
+              <div style="font-size:0.75rem;color:#596A46;margin-bottom:6px;">${escapeHtml(p.direccion_destino)}</div>
               <div style="display:flex;gap:4px;font-size:0.7rem;margin-bottom:6px;">
-                <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">${p.peso_kg} kg</span>
-                <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">${p.ventana_inicio} - ${p.ventana_fin}</span>
+                <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">${escapeHtml(p.peso_kg)} kg</span>
+                <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">${escapeHtml(p.ventana_inicio)} - ${escapeHtml(p.ventana_fin)}</span>
               </div>
-              <div style="font-size:0.72rem;color:#885318;font-weight:600;">${p.restriccion_acceso || 'LIBRE_ACCESO'}</div>
+              <div style="font-size:0.72rem;color:#885318;font-weight:600;">${escapeHtml(p.restriccion_acceso || 'LIBRE_ACCESO')}</div>
             </div>
           `);
           marker.addTo(markersLayerRef.current!);
@@ -973,7 +974,7 @@ export function PedidosView() {
         </div>
 
         {/* Segmented Control macOS / visionOS */}
-        <div className="segmented-control" style={{ minWidth: '380px' }}>
+        <div className="segmented-control">
           <button
             className={subTab === 'registro' ? 'selected' : ''}
             onClick={() => setSubTab('registro')}

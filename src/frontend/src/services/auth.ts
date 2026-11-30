@@ -3,6 +3,16 @@ import { fetchWithTimeout, withConnectionTimeout } from './connection';
 
 const STORAGE_KEY = 'ecologistica_auth_user';
 
+function saveAuthenticatedSession(result:any):Usuario {
+  if(typeof result?.access_token!=='string' || !result.access_token || !result.usuario?.usuario_id ||
+    !['ADMIN','OFICINA','REPARTIDOR','CLIENTE'].includes(result.usuario?.rol) || !Array.isArray(result.usuario?.permisos)) {
+    throw new Error('El servidor devolvió una sesión incompleta. Vuelve a intentarlo.');
+  }
+  localStorage.setItem('ecologistica_access_token',result.access_token);
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(result.usuario));
+  return result.usuario;
+}
+
 export const AuthService = {
   /**
    * Obtiene el usuario activo guardado en la sesión local
@@ -67,15 +77,26 @@ export const AuthService = {
       }
       let result;
       try { result=await response.json(); } catch { throw new Error('El servidor devolvió una respuesta inválida. Vuelve a intentarlo.'); }
-      if(typeof result?.access_token!=='string' || !result.access_token || !result.usuario?.usuario_id ||
-        !['ADMIN','OFICINA','REPARTIDOR','CLIENTE'].includes(result.usuario?.rol) || !Array.isArray(result.usuario?.permisos)) {
-        throw new Error('El servidor devolvió una sesión incompleta. Vuelve a intentarlo.');
-      }
       return result;
     });
-    localStorage.setItem('ecologistica_access_token', result.access_token);
-    AuthService.setUser(result.usuario);
-    return result.usuario;
+    return saveAuthenticatedSession(result);
+  },
+
+  extendSession: async ():Promise<Usuario> => {
+    const token=localStorage.getItem('ecologistica_access_token');
+    if(!token)throw new Error('La sesión terminó. Vuelve a identificarte.');
+    const result=await withConnectionTimeout(async signal=>{
+      const response=await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'}/auth/renovar`,{
+        method:'POST',headers:{Authorization:`Bearer ${token}`},signal
+      });
+      if(response.status===401){
+        AuthService.logout();window.dispatchEvent(new Event('ecologistica-session-expired'));
+        throw new Error('La sesión terminó. Vuelve a identificarte.');
+      }
+      if(!response.ok)throw new Error('No se pudo extender la sesión. Vuelve a intentarlo antes de que termine.');
+      return await response.json();
+    });
+    return saveAuthenticatedSession(result);
   },
 
   /**

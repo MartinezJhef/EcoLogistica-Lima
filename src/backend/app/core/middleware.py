@@ -37,6 +37,19 @@ class CacheHeadersMiddleware(BaseHTTPMiddleware):
         if not content_type.startswith("application/json"):
             return response
 
+        # Explicit no-store policies and authenticated data must not be weakened
+        # by the public JSON cache or turned into a conditional 304 response.
+        if request.headers.get("authorization") or "no-store" in response.headers.get("cache-control", "").lower():
+            response.headers["Cache-Control"] = "private, no-store" if request.headers.get("authorization") else response.headers["cache-control"]
+            if request.headers.get("authorization"):
+                vary = [item.strip() for item in response.headers.get("vary", "").split(",") if item.strip()]
+                if not any(item.lower() == "authorization" for item in vary):
+                    vary.append("Authorization")
+                response.headers["Vary"] = ", ".join(vary)
+            if "etag" in response.headers:
+                del response.headers["etag"]
+            return response
+
         cuerpo = b""
         async for fragmento in response.body_iterator:  # type: ignore[attr-defined]
             cuerpo += fragmento if isinstance(fragmento, bytes) else str(fragmento).encode()
@@ -49,10 +62,6 @@ class CacheHeadersMiddleware(BaseHTTPMiddleware):
         }
         cabeceras["ETag"] = etag
         cabeceras["Cache-Control"] = CACHE_CONTROL_API
-        if request.headers.get("authorization"):
-            cabeceras["Cache-Control"] = "private, no-store"
-            cabeceras["Vary"] = "Authorization"
-
         if request.headers.get("if-none-match") == etag:
             return Response(
                 status_code=304,

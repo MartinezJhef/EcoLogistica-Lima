@@ -72,6 +72,43 @@ def test_persistent_report_worker_pdf_and_private_download(client, setup_s4):
     assert not process_next(db)
 
 
+def test_accessible_report_preserves_pdf_snapshot_and_private_cache(client, setup_s4):
+    db, user, route = setup_s4
+    job_id = client.post('/api/v1/reportes', json={'desde':'2026-06-01','hasta':'2026-06-01'}).json()['id']
+    assert client.get(f'/api/v1/reportes/{job_id}/contenido').status_code == 409
+    assert process_next(db)
+    result = client.get(f'/api/v1/reportes/{job_id}/contenido')
+    assert result.status_code == 200 and result.headers['cache-control'] == 'private, no-store'
+    assert result.json()['datos'] == db.get(SustainabilityExport, job_id).data
+    assert result.json()['datos']['totales']['costo_pen'] == 200
+    client.put('/api/v1/analitica/configuracion', json={**CONFIG, 'precios_por_galon': {'DIESEL': 999}})
+    assert client.get(f'/api/v1/reportes/{job_id}/contenido').json() == result.json()
+
+
+def test_accessible_report_enforces_owner_and_analyst_permissions(client, setup_s4):
+    db, user, route = setup_s4
+    job_id = client.post('/api/v1/reportes', json={'desde':'2026-06-01','hasta':'2026-06-01'}).json()['id']
+    assert process_next(db)
+    user.rol = 'OFICINA'
+    assert client.get(f'/api/v1/reportes/{job_id}/contenido').status_code == 200
+    user.usuario_id = uuid4()
+    assert client.get(f'/api/v1/reportes/{job_id}/contenido').status_code == 404
+    user.rol = 'ADMIN'
+    assert client.get(f'/api/v1/reportes/{job_id}/contenido').status_code == 200
+    user.rol = 'CLIENTE'
+    assert client.get(f'/api/v1/reportes/{job_id}/contenido').status_code == 403
+
+
+def test_accessible_report_requires_authentication(client, setup_s4):
+    db, user, route = setup_s4
+    job_id = client.post('/api/v1/reportes', json={'desde':'2026-06-01','hasta':'2026-06-01'}).json()['id']
+    override = app.dependency_overrides.pop(current_user)
+    try:
+        assert client.get(f'/api/v1/reportes/{job_id}/contenido').status_code == 401
+    finally:
+        app.dependency_overrides[current_user] = override
+
+
 def test_admin_lists_existing_reports_but_office_only_own(client, setup_s4):
     db, user, route = setup_s4
     other = SustainabilityExport(owner=str(uuid4()), kind='REPORTE', data={'desde':'2026-06-01','hasta':'2026-06-01'})

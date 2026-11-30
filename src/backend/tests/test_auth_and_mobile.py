@@ -1,6 +1,9 @@
 from types import SimpleNamespace
 import pytest
-from app.core.auth import current_user, hash_password
+from app.core.auth import current_user, hash_password, issue_token
+import base64
+import json
+import time
 from app.models.usuario import Usuario
 from app.models.conductor import Conductor
 from main import app
@@ -35,3 +38,32 @@ def test_token_tampering_and_blocked_accounts_rejected(client, real_auth, db_ses
     assert client.get('/api/v1/rutas/', headers={'Authorization':f'Bearer {token}bad'}).status_code == 401
     real_auth.estado = 'BLOQUEADO'; db_session.commit()
     assert client.get('/api/v1/rutas/', headers={'Authorization':f'Bearer {token}'}).status_code == 401
+
+
+def test_active_session_can_explicitly_extend_ten_times_with_same_identity(client, real_auth, monkeypatch):
+    clock=[time.time()]
+    monkeypatch.setattr('app.core.auth.time.time',lambda:clock[0])
+    token=issue_token(real_auth)
+    for _ in range(10):
+        old_claims=json.loads(base64.urlsafe_b64decode(token.split('.')[0]+'='*(-len(token.split('.')[0])%4)))
+        clock[0]=old_claims['exp']-60
+        response=client.post('/api/v1/auth/renovar',headers={'Authorization':f'Bearer {token}'})
+        assert response.status_code==200 and response.headers['cache-control']=='no-store'
+        assert response.json()['usuario']['usuario_id']==str(real_auth.usuario_id)
+        assert response.json()['usuario']['rol']=='REPARTIDOR'
+        token=response.json()['access_token']
+        claims=json.loads(base64.urlsafe_b64decode(token.split('.')[0]+'='*(-len(token.split('.')[0])%4)))
+        assert claims['exp']==int(clock[0])+28800 and claims['sub']==str(real_auth.usuario_id)
+
+
+def test_expired_missing_tampered_and_blocked_sessions_cannot_extend(client, real_auth, db_session, monkeypatch):
+    clock=[time.time()]
+    monkeypatch.setattr('app.core.auth.time.time',lambda:clock[0])
+    token=issue_token(real_auth)
+    assert client.post('/api/v1/auth/renovar').status_code==401
+    assert client.post('/api/v1/auth/renovar',headers={'Authorization':f'Bearer {token}bad'}).status_code==401
+    clock[0]+=28801
+    assert client.post('/api/v1/auth/renovar',headers={'Authorization':f'Bearer {token}'}).status_code==401
+    clock[0]-=28801
+    real_auth.estado='BLOQUEADO';db_session.commit()
+    assert client.post('/api/v1/auth/renovar',headers={'Authorization':f'Bearer {token}'}).status_code==401

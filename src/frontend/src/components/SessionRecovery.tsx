@@ -18,6 +18,16 @@ export function SessionRecovery({ user, expired, onResume, onExit, onPostpone }:
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const extend = async () => {
+    if(expired)return;
+    setBusy(true);setError(null);
+    try {
+      const confirmed=await AuthService.extendSession();
+      if(confirmed.usuario_id!==user.usuario_id || confirmed.rol!==user.rol){AuthService.logout();onExit();return;}
+      onResume(confirmed);
+    } catch {setError('No se pudo extender la sesión. Comprueba la conexión o vuelve a identificarte. Tus cambios siguen en esta pestaña.');}
+    finally {setBusy(false);}
+  };
   const resume = async (event: React.FormEvent) => {
     event.preventDefault(); setBusy(true); setError(null);
     try {
@@ -33,7 +43,8 @@ export function SessionRecovery({ user, expired, onResume, onExit, onPostpone }:
   return <div className="apple-modal-overlay" style={{ zIndex:10000 }}>
     <AccessibleDialog className="apple-modal session-recovery" label="Continuar la sesión" errorMessage={error} onDismiss={() => { if (!expired && !busy) onPostpone(); }}>
       <h2>{expired ? 'Tu sesión terminó' : 'Tu sesión está por terminar'}</h2>
-      <p role="status">Vuelve a identificarte para continuar. Los formularios se conservan en esta pestaña; no cierres ni recargues la página.</p>
+      <p role="status">{expired?'Vuelve a identificarte para continuar.':'Pulsa «Extender sesión» para continuar sin perder tus cambios.'} Los formularios se conservan en esta pestaña; no cierres ni recargues la página.</p>
+      {!expired && <button type="button" className="btn" disabled={busy} onClick={()=>void extend()}>Extender sesión</button>}
       <form onSubmit={resume} style={{ display:'grid', gap:16, marginTop:16 }}>
         <label>Correo de la cuenta
           <input type="email" autoComplete="username" readOnly value={user.email} style={{ width:'100%' }} />

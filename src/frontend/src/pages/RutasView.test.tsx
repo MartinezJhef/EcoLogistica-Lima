@@ -12,6 +12,9 @@ import { RutasView } from './RutasView';
 // ─── Mock Leaflet ─────────────────────────────────────────────────────────────
 vi.mock('leaflet', () => {
   const mockMap = {
+    getContainer:()=>document.createElement('div'),
+    eachLayer:vi.fn(),
+    closePopup:vi.fn(),
     setView: vi.fn().mockReturnThis(),
     addLayer: vi.fn().mockReturnThis(),
     removeLayer: vi.fn().mockReturnThis(),
@@ -27,15 +30,17 @@ vi.mock('leaflet', () => {
     addLayer: vi.fn().mockReturnThis(),
     removeLayer: vi.fn().mockReturnThis()
   };
-  const mockPolygon = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis(),bindTooltip:vi.fn().mockReturnThis() };
+  const mockPolygon = {on:vi.fn().mockReturnThis(),addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis(),bindTooltip:vi.fn().mockReturnThis() };
+  const mockPopup = {setLatLng:vi.fn().mockReturnThis(),setContent:vi.fn().mockReturnThis(),openOn:vi.fn().mockReturnThis()};
   const mockPolyline = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
-  const mockMarker = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
+  const mockMarker = {options:{},getElement:vi.fn(),on:vi.fn().mockReturnThis(),addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
   const mockCircle = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
   return {
     default: {
       map: vi.fn().mockReturnValue(mockMap),
       layerGroup: vi.fn().mockReturnValue(mockLayerGroup),
       polygon: vi.fn().mockReturnValue(mockPolygon),
+      popup:vi.fn().mockReturnValue(mockPopup),
       polyline: vi.fn().mockReturnValue(mockPolyline),
       marker: vi.fn().mockReturnValue(mockMarker),
       circle: vi.fn().mockReturnValue(mockCircle),
@@ -113,7 +118,10 @@ describe('Componente: RutasView (US-005/006/007)', () => {
     await act(async()=>{render(<RutasView/>);});
     await waitFor(()=>expect(L.polyline).toHaveBeenCalledWith([[-12.05,-77.05],[-12.046,-77.042]],expect.objectContaining({weight:4.5})));
     expect(vi.mocked(L.map).mock.results.at(-1)!.value.fitBounds).toHaveBeenCalled();
-    expect(vi.mocked(L.polygon).mock.results.at(-1)!.value.bindTooltip).toHaveBeenCalledWith(expect.stringContaining('Zona de prueba'),{sticky:true});
+    const polygon=vi.mocked(L.polygon).mock.results.at(-1)!.value as any;
+    const activate=polygon.on.mock.calls.find((call:any[])=>call[0]==='click')[1];
+    activate({latlng:{lat:-12.05,lng:-77.05}});
+    expect((vi.mocked(L.popup).mock.results.at(-1)!.value as any).setContent).toHaveBeenCalledWith(expect.stringContaining('Zona de prueba'));
   });
 
   it('muestra el itinerario textual si no se puede utilizar el mapa',async()=>{

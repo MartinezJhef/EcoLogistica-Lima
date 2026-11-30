@@ -13,6 +13,7 @@ import { ConductoresView } from './ConductoresView';
 // ─── Mock de Leaflet ─────────────────────────────────────────────────────────
 vi.mock('leaflet', () => {
   const mockMap = {
+    getContainer:()=>document.createElement('div'),
     setView: vi.fn().mockReturnThis(),
     addLayer: vi.fn().mockReturnThis(),
     removeLayer: vi.fn().mockReturnThis(),
@@ -29,6 +30,7 @@ vi.mock('leaflet', () => {
     addLayer: vi.fn()
   };
   const mockMarker = {
+    options: {}, getElement: vi.fn(),
     addTo: vi.fn().mockReturnThis(),
     bindPopup: vi.fn().mockReturnThis(),
     setLatLng: vi.fn().mockReturnThis(),

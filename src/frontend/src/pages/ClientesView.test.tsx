@@ -74,6 +74,7 @@ vi.mock('react-router-dom', () => ({
 // ─── Mock Leaflet ─────────────────────────────────────────────────────────────
 vi.mock('leaflet', () => {
   const mockMap = {
+    getContainer:()=>document.createElement('div'),
     setView: vi.fn().mockReturnThis(),
     flyTo: vi.fn().mockReturnThis(),
     addLayer: vi.fn().mockReturnThis(),
@@ -90,6 +91,7 @@ vi.mock('leaflet', () => {
     clearLayers: vi.fn().mockReturnThis()
   };
   const mockMarker = {
+    options: {}, getElement: vi.fn(),
     addTo: vi.fn().mockReturnThis(),
     bindPopup: vi.fn().mockReturnThis(),
     setPopupContent:vi.fn().mockReturnThis(),

@@ -1,3 +1,4 @@
+import { escapeHtml, labelMapMarker, localizeMap } from '../utils/mapContent';
 import { AccessibleDialog } from '../components/AccessibleDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -177,12 +178,12 @@ export function ClientesView() {
       if (!formMapContainerRef.current) return;
 
       if (!formMapInstanceRef.current) {
-        const map = L.map(formMapContainerRef.current, {
+        const map = localizeMap(L.map(formMapContainerRef.current, {
           center: [latitud, longitud],
           zoom: 14,
           zoomControl: false,
           scrollWheelZoom: true
-        });
+        }));
 
         L.control.zoom({ position: 'bottomright' }).addTo(map);
 
@@ -192,15 +193,15 @@ export function ClientesView() {
         }).addTo(map);
 
         const markerIcon = crearIconoNegocioCasa('Casa / Negocio');
-        const marker = L.marker([latitud, longitud], {
+        const marker = labelMapMarker(L.marker([latitud, longitud], {
           icon: markerIcon,
           draggable: true
-        }).addTo(map);
+        }), "Ubicación del cliente").addTo(map);
 
         marker.bindPopup(`
           <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:3px;min-width:180px;">
             <div style="font-weight:700;color:#556B2F;font-size:0.85rem;margin-bottom:2px;">Casa / Negocio</div>
-            <div style="font-size:0.75rem;color:#2D3A2E;">[${latitud.toFixed(6)}, ${longitud.toFixed(6)}]</div>
+            <div style="font-size:0.75rem;color:#2D3A2E;">[${escapeHtml(latitud.toFixed(6))}, ${escapeHtml(longitud.toFixed(6))}]</div>
             <div style="font-size:0.72rem;color:#596A46;margin-top:2px;">Arrastra o haz clic para reubicar</div>
           </div>
         `);
@@ -223,7 +224,7 @@ export function ClientesView() {
             <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding:3px;min-width:180px;">
               <div style="font-weight:700;color:#556B2F;font-size:0.85rem;margin-bottom:2px;">Casa / Negocio</div>
               <div style="font-size:0.75rem;color:#2D3A2E;">[${latFija}, ${lngFija}]</div>
-              <div style="font-size:0.72rem;color:#596A46;margin-top:2px;">Distrito detectado: ${nearest ? nearest.nombre : 'Lima'}</div>
+              <div style="font-size:0.72rem;color:#596A46;margin-top:2px;">Distrito detectado: ${escapeHtml(nearest ? nearest.nombre : 'Lima')}</div>
             </div>
           `);
         };
@@ -283,12 +284,12 @@ export function ClientesView() {
       if (!mapContainerRef.current) return;
 
       if (!mapInstanceRef.current) {
-        const map = L.map(mapContainerRef.current, {
+        const map = localizeMap(L.map(mapContainerRef.current, {
           center: [-12.046374, -77.042793],
           zoom: 12,
           zoomControl: false,
           scrollWheelZoom: true
-        });
+        }));
 
         L.control.zoom({ position: 'bottomright' }).addTo(map);
 
@@ -304,6 +305,7 @@ export function ClientesView() {
       }
 
       if (markersLayerRef.current) {
+        const focusedClientId=(document.activeElement as HTMLElement|null)?.dataset?.clientMarkerId;
         markersLayerRef.current.clearLayers();
 
         clientes.forEach(c => {
@@ -314,7 +316,7 @@ export function ClientesView() {
               : c.tipo_comercio === 'FARMACIA' ? '#2D3A2E'
               : '#3C4A3F';
 
-            const marker = L.marker([c.latitud, c.longitud], {
+            const marker = labelMapMarker(L.marker([c.latitud, c.longitud], {
               icon: L.divIcon({
                 className: 'custom-client-marker',
                 html: `
@@ -353,7 +355,7 @@ export function ClientesView() {
                       white-space:nowrap;
                       box-shadow:0 2px 4px rgba(0,0,0,0.25);
                     ">
-                      ${c.razon_social.split('·')[0].split('S.A')[0].trim()}
+                      ${escapeHtml(c.razon_social.split('·')[0].split('S.A')[0].trim())}
                     </div>
                   </div>
                 `,
@@ -361,28 +363,28 @@ export function ClientesView() {
                 iconAnchor: [18, 44],
                 popupAnchor: [0, -42]
               })
-            });
+            }), `Cliente ${c.razon_social}`);
 
             marker.bindPopup(`
               <div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-width:230px;padding:4px;">
                 <div style="font-size:0.72rem;font-weight:700;color:#556B2F;text-transform:uppercase;margin-bottom:2px;">
-                  ${c.tipo_comercio} · ${c.distrito}
+                  ${escapeHtml(c.tipo_comercio)} · ${escapeHtml(c.distrito)}
                 </div>
                 <div style="font-size:0.92rem;font-weight:700;color:#2D3A2E;margin-bottom:2px;">
-                  ${c.razon_social}
+                  ${escapeHtml(c.razon_social)}
                 </div>
                 <div style="font-size:0.75rem;color:#596A46;margin-bottom:4px;">
-                  <strong>${c.tipo_documento}:</strong> ${c.numero_documento}
+                  <strong>${escapeHtml(c.tipo_documento)}:</strong> ${escapeHtml(c.numero_documento)}
                 </div>
                 <div style="font-size:0.75rem;color:#2D3A2E;margin-bottom:6px;">
-                  Dirección: ${c.direccion}
+                  Dirección: ${escapeHtml(c.direccion)}
                 </div>
                 <div style="display:flex;gap:4px;font-size:0.7rem;margin-bottom:6px;">
-                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Horario: ${c.ventana_entrega_inicio} - ${c.ventana_entrega_fin}</span>
-                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#556B2F;">${c.restriccion_acceso}</span>
+                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#2D3A2E;">Horario: ${escapeHtml(c.ventana_entrega_inicio)} - ${escapeHtml(c.ventana_entrega_fin)}</span>
+                  <span style="background:#F5F4EE;border:1px solid #CAD3BD;padding:2px 6px;border-radius:4px;color:#556B2F;">${escapeHtml(c.restriccion_acceso)}</span>
                 </div>
                 <div style="font-size:0.72rem;color:#556B2F;font-weight:600;margin-bottom:6px;">
-                  Teléfono: ${c.telefono} ${c.nombre_contacto ? `(${c.nombre_contacto})` : ''}
+                  Teléfono: ${escapeHtml(c.telefono)} ${escapeHtml(c.nombre_contacto ? `(${c.nombre_contacto})` : '')}
                 </div>
               </div>
             `);
@@ -392,6 +394,12 @@ export function ClientesView() {
             });
 
             marker.addTo(markersLayerRef.current!);
+            const markerElement=marker.getElement();
+            if(markerElement){
+              markerElement.dataset.clientMarkerId=c.cliente_id;
+              if(focusedClientId===c.cliente_id)markerElement.focus({preventScroll:true});
+            }
+            if(isSelected)marker.openPopup();
           }
         });
 

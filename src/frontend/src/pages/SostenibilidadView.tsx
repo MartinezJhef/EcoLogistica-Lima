@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { api, API_BASE_URL } from '../services/api';
 import { AuthService } from '../services/auth';
+import { StoredReportDetails, type StoredReport } from '../components/StoredReportDetails';
 import { Leaf, Route, Fuel, Zap, Wallet, FileText, Download, RefreshCw, Trees, SlidersHorizontal, ChevronDown, CalendarDays, Clock3, ArrowUpRight } from 'lucide-react';
 import './SostenibilidadView.css';
 
@@ -17,7 +18,9 @@ export function SostenibilidadView() {
   const [distribution, setDistribution] = useState<Record<string, number>>({});
   const [proposal, setProposal] = useState<{ arboles: number; creditos: number; aviso: string; proyectos: { nombre: string; arboles: number; porcentaje: number }[] } | null>(null);
   const [error, setError] = useState(''), [notice, setNotice] = useState(''), [busy, setBusy] = useState(false);
+  const [refreshError, setRefreshError] = useState('');
   const [updated, setUpdated] = useState('');
+  const [storedReport, setStoredReport] = useState<StoredReport|null>(null);
   const [automaticUpdates, setAutomaticUpdates] = useState(true);
   const [source, setSource] = useState(''), [validFrom, setValidFrom] = useState(today);
   const [diesel, setDiesel] = useState(''), [gnv, setGnv] = useState(''), [hybrid, setHybrid] = useState('');
@@ -44,14 +47,14 @@ export function SostenibilidadView() {
   }, []);
   useEffect(() => {
     let active = true;
-    if (desde && hasta && desde <= hasta) refresh(()=>active).then(() => active && setError('')).catch(e => active && setError(message(e)));
+    if (desde && hasta && desde <= hasta) refresh(()=>active).then(() => active && setRefreshError('')).catch(e => active && setRefreshError(message(e)));
     return () => { active = false; };
   }, [refresh, desde, hasta]);
   useEffect(() => {
     if(!automaticUpdates || !desde || !hasta || desde>hasta)return;
     let active=true;
     const timer=window.setInterval(()=>{
-      void refresh(()=>active).then(()=>active && setError('')).catch(e=>active && setError(message(e)));
+      void refresh(()=>active).then(()=>active && setRefreshError('')).catch(e=>active && setRefreshError(message(e)));
     },15000);
     return ()=>{active=false;window.clearInterval(timer);};
   },[automaticUpdates,refresh,desde,hasta]);
@@ -75,6 +78,7 @@ export function SostenibilidadView() {
   ];
   const assigned = Object.values(distribution).reduce((a,b)=>a+b,0);
   const period = (value?: string) => value ? new Date(value+'T12:00:00').toLocaleDateString('es-PE',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+  const currentError = error || refreshError;
   return <section className="sustainability">
     <header className="sus-header">
       <div><div className="sus-eyebrow"><Leaf size={15} aria-hidden="true"/> IMPACTO OPERATIVO</div><h1>Sostenibilidad</h1><p>Tu operación, vista desde su impacto ambiental.</p></div>
@@ -88,9 +92,9 @@ export function SostenibilidadView() {
       <div className="sus-date-fields"><label>Desde<input type="date" required value={desde} onChange={e=>{setDesde(e.target.value);setProposal(null);}}/></label><span className="sus-date-arrow" aria-hidden="true">→</span><label>Hasta<input type="date" required min={desde} value={hasta} onChange={e=>{setHasta(e.target.value);setProposal(null);}}/></label></div>
       <button className="sus-button sus-primary" disabled={busy}><RefreshCw size={15} aria-hidden="true"/>Actualizar indicadores</button>
     </form>
-    {error && <p className="sus-notice sus-error" role="alert">{error}. Los últimos resultados conservan su fecha de actualización.</p>}
+    {currentError && <p className="sus-notice sus-error" role="alert">{currentError}. Los últimos resultados conservan su fecha de actualización.</p>}
     {notice && <p className="sus-notice sus-success" role="status">{notice}</p>}
-    {!summary && !error && <p className="sus-loading" role="status"><RefreshCw size={16} aria-hidden="true"/>Cargando indicadores…</p>}
+    {!summary && !currentError && <p className="sus-loading" role="status"><RefreshCw size={16} aria-hidden="true"/>Cargando indicadores…</p>}
     {summary && <>
       <div className="sus-period-line"><span>{period(summary.desde)} — {period(summary.hasta)}</span><span><Clock3 size={12} aria-hidden="true"/> Actualizado: {updated}</span></div>
       {summary.totales.rutas===0 && <p className="sus-notice">No hay rutas completadas en este periodo.</p>}
@@ -109,7 +113,9 @@ export function SostenibilidadView() {
         {jobs.length===0 ? <div className="sus-empty"><FileText size={30} aria-hidden="true"/><h3>Tu primer reporte empieza aquí</h3><p>Selecciona un periodo con rutas completadas y genera un documento para descargarlo.</p></div> : <ul className="sus-job-list">{jobs.map(job=><li className="sus-job" key={job.id}>
           <span className="sus-file-icon"><FileText size={20} aria-hidden="true"/></span><div className="sus-job-info"><strong>{job.tipo==='COMPENSACION'?'Propuesta de compensación':'Reporte de sostenibilidad'}</strong><span>{period(job.desde)} — {period(job.hasta)}</span>{job.error && <p className="sus-job-error">{job.error}</p>}</div>
           <div className="sus-job-actions"><span className={`sus-badge sus-badge-${job.estado.toLowerCase()}`}>{job.estado==='PENDIENTE'?'En preparación':job.estado==='LISTO'?'Listo':job.estado==='ERROR'?'Error':job.estado}</span>
-          {job.estado==='LISTO' && <button className="sus-button sus-download" onClick={()=>void action(()=>download(job.id))}><Download size={14} aria-hidden="true"/>Descargar PDF</button>}
+          {job.estado==='LISTO' && <><button className="sus-button sus-download" aria-label={`Leer reporte accesible del ${job.desde} al ${job.hasta}`} onClick={()=>void action(async()=>{
+            const result=await api.get<StoredReport>(`/reportes/${job.id}/contenido`);setStoredReport(result.data);
+          })}>Leer reporte accesible</button><button className="sus-button sus-download" onClick={()=>void action(()=>download(job.id))}><Download size={14} aria-hidden="true"/>Descargar PDF</button></>}
           {job.estado==='ERROR' && <button className="sus-button sus-secondary" onClick={()=>void action(async()=>{await api.post(`/reportes/${job.id}/reintentar`);await refresh();})}><RefreshCw size={14} aria-hidden="true"/>Reintentar</button>}</div>
         </li>)}</ul>}
         <footer className="sus-panel-foot"><span className="sus-foot-dot"/>Guardados en el servidor. Oficina ve sus reportes; administración puede consultar todos. Cliente y repartidor no acceden a estos reportes globales.</footer>
@@ -141,5 +147,6 @@ export function SostenibilidadView() {
         </div>
         <label>Proyectos (identificador: nombre, uno por línea)<textarea required value={projectNames} onChange={e=>setProjectNames(e.target.value)}/></label><div className="sus-settings-save"><span>Se aplicará a nuevas operaciones.</span><button className="sus-button sus-primary" disabled={busy}>Guardar configuración</button></div>
       </form></div></details>}
+    {storedReport && <StoredReportDetails report={storedReport} onClose={()=>setStoredReport(null)}/>}
   </section>;
 }

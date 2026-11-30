@@ -130,6 +130,13 @@ describe('Constantes SVG exportadas', () => {
 
 // ─── crearIconoBanderaLlegada ────────────────────────────────────────────────
 describe('crearIconoBanderaLlegada', () => {
+  it('uses distinct SVG identifiers for multiple flags and treats labels as text',()=>{
+    const first=crearIconoBanderaLlegada('<img src=x onerror=alert(1)>') as any;
+    const second=crearIconoBanderaLlegada('Otro destino') as any;
+    const ids=(html:string)=>Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>m[1]);
+    expect(ids(first.html).filter(id=>ids(second.html).includes(id))).toEqual([]);
+    expect(first.html).toContain('&lt;img');expect(first.html).not.toContain('<img');
+  });
   it('crea un icono sin argumentos (usa defaults)', async () => {
     const L = (await import('leaflet')).default;
     crearIconoBanderaLlegada();

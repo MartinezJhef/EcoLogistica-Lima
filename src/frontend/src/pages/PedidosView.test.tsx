@@ -72,6 +72,7 @@ describe('Geolocalización de dirección',()=>{
 // ─── Mock Leaflet ─────────────────────────────────────────────────────────────
 vi.mock('leaflet', () => {
   const mockMap = {
+    getContainer:()=>document.createElement('div'),
     setView: vi.fn().mockReturnThis(),
     addLayer: vi.fn().mockReturnThis(),
     removeLayer: vi.fn().mockReturnThis(),
@@ -89,7 +90,7 @@ vi.mock('leaflet', () => {
   };
   const mockPolygon  = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
   const mockPolyline = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis(),setLatLngs:vi.fn().mockReturnThis() };
-  const mockMarker   = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis(),setLatLng:vi.fn().mockReturnThis(),setIcon:vi.fn().mockReturnThis(),getLatLng:vi.fn().mockReturnValue({lat:-12.05,lng:-77.05}),on:vi.fn().mockReturnThis() };
+  const mockMarker   = { options:{},getElement:vi.fn(),addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis(),setLatLng:vi.fn().mockReturnThis(),setIcon:vi.fn().mockReturnThis(),getLatLng:vi.fn().mockReturnValue({lat:-12.05,lng:-77.05}),on:vi.fn().mockReturnThis() };
   const mockCircle   = { addTo: vi.fn().mockReturnThis(), bindPopup: vi.fn().mockReturnThis() };
   return {
     default: {

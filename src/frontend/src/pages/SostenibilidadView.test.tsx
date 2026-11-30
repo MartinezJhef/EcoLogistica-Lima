@@ -18,6 +18,24 @@ test('loads dashboard, units and historical comparison', async () => {
   expect(screen.getByText('Variación: 0 %')).toBeInTheDocument();
 });
 
+test('reads the stored report as structured text without recalculating or executing markup',async()=>{
+  const snapshot={desde:'2026-06-01',hasta:'2026-06-01',totales:{co2_kg:45,costo_pen:200},detalle:[{ruta_id:'ruta-historica',parametros:{config:{fuente:'<script>alert(1)</script>'}}}],aviso:null,proyectos:[],completo:true};
+  vi.mocked(api.get).mockImplementation(async path=>({status:200,data:path.includes('configuracion')?config:path.endsWith('/contenido')?{id:'saved',tipo:'REPORTE',datos:snapshot}:path==='/reportes'?[{id:'saved',estado:'LISTO',tipo:'REPORTE',desde:'2026-06-01',hasta:'2026-06-01'}]:summary}) as any);
+  render(<SostenibilidadView/>);
+  fireEvent.click(await screen.findByRole('button',{name:/Leer reporte accesible/}));
+  const dialog=await screen.findByRole('dialog',{name:'Reporte accesible'});
+  expect(dialog).toHaveTextContent('ruta-historica');expect(dialog).toHaveTextContent('200');expect(dialog).toHaveTextContent('<script>alert(1)</script>');
+  expect(dialog.querySelector('script')).toBeNull();expect(dialog.querySelectorAll('dl').length).toBeGreaterThan(0);
+  expect(api.get).toHaveBeenCalledWith('/reportes/saved/contenido');
+  fireEvent.click(screen.getByRole('button',{name:'Cerrar reporte accesible'}));expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+test('does not show an accessible report when its protected request fails',async()=>{
+  vi.mocked(api.get).mockImplementation(path=>path.endsWith('/contenido')?Promise.reject(new Error('Reporte no encontrado')):Promise.resolve({status:200,data:path.includes('configuracion')?config:path==='/reportes'?[{id:'saved',estado:'LISTO',tipo:'REPORTE'}]:summary}) as any);
+  render(<SostenibilidadView/>);fireEvent.click(await screen.findByRole('button',{name:/Leer reporte accesible/}));
+  expect(await screen.findByRole('alert')).toHaveTextContent('Reporte no encontrado');expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
 test('pauses periodic changes, permits manual refresh and resumes polling',async()=>{
   vi.useFakeTimers();
   try {
@@ -71,6 +89,17 @@ test('does not fabricate success when report generation fails', async () => {
   fireEvent.click(screen.getByText('Generar reporte PDF'));
   expect(await screen.findByRole('alert')).toHaveTextContent('No se encontraron datos');
   expect(screen.queryByText(/Reporte solicitado/)).not.toBeInTheDocument();
+});
+
+test('a successful background refresh does not erase the error of a user action',async()=>{
+  vi.useFakeTimers();vi.mocked(api.post).mockRejectedValue(new Error('No se pudo generar el reporte'));
+  try {
+    await act(async()=>{render(<SostenibilidadView/>);});
+    await act(async()=>{fireEvent.click(screen.getByRole('button',{name:'Generar reporte PDF'}));});
+    expect(screen.getByRole('alert')).toHaveTextContent('No se pudo generar el reporte');
+    await act(async()=>{await vi.advanceTimersByTimeAsync(15000);});
+    expect(screen.getByRole('alert')).toHaveTextContent('No se pudo generar el reporte');
+  } finally {vi.useRealTimers();}
 });
 test('calculates distribution and shows proposal', async () => {
   vi.mocked(api.post).mockResolvedValue({status:200,data:{arboles:3,creditos:.045,aviso:'Propuesta estimada',proyectos:[{nombre:'Proyecto A',porcentaje:100,arboles:3}]}});

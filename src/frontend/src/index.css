@@ -289,6 +289,9 @@ code {
 /* Segmented Control Sólido */
 .segmented-control {
   display: inline-flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
   padding: 3px;
   background: #E5E3D8;
   border: 1.5px solid #CAD3BD;
@@ -725,12 +728,14 @@ input::placeholder, textarea::placeholder {
 
 .modal-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.75rem;
   margin-top: 1.75rem;
   padding-top: 1.25rem;
   border-top: 1.5px solid #EAE8DF;
 }
+.modal-footer button { min-width:0; max-width:100%; white-space:normal; }
 
 /* =============================================================================
    Leaflet Geo Map Styling (Arquitectura Sólida de Alto Contraste)
@@ -820,6 +825,8 @@ input::placeholder, textarea::placeholder {
 input:focus-within, select:focus-within, textarea:focus-within { outline:3px solid #243025 !important; outline-offset:3px; }
 .sidebar :focus-visible { outline-color:#F5F4EE; }
 .leaflet-control-attribution a { text-decoration:underline !important; }
+.leaflet-tooltip { max-width:240px; white-space:normal; overflow-wrap:anywhere; }
+.leaflet-popup-content { overflow-wrap:anywhere; }
 
 /* Controls retain a visible boundary independently of placeholder text. */
 input:not([type=checkbox]):not([type=radio]), select, textarea { border-color:#718466; }
@@ -846,10 +853,11 @@ fieldset { min-inline-size:0; }
   .main-content [style*="display: flex"] > * { min-width:0; }
   .main-content [style*="flex-direction: column"], .sidebar [style*="flex-direction: column"], .login-page [style*="flex-direction: column"] { flex-wrap:nowrap; }
   .main-content [style*="grid-template-columns"] { grid-template-columns:minmax(0,1fr) !important; }
-  .main-content [style*="grid-column: span 2"] { grid-column:auto !important; }
+  .main-content [style*="grid-column: span 2"], .main-content [style*="grid-column-start: span 2"] { grid-column:auto !important; }
   .main-content .card, .main-content .apple-card { max-width:100%; overflow-x:auto; }
   .main-content input, .main-content select, .main-content textarea { min-width:0; max-width:100%; }
   .main-content input[type=file], .main-content form button { max-width:100%; white-space:normal; }
+  .main-content button, .login-page button { max-width:100%; white-space:normal; }
   .main-content form.card, .main-content fieldset { grid-template-columns:minmax(0,1fr); min-width:0; }
   .main-content fieldset label { display:block; min-width:0; }
   .main-content input[type=file] { width:100%; }
