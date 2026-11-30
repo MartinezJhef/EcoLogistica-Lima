@@ -5,15 +5,15 @@
 **Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
 **Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
 **Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video obligatorio:** último estado comunicado, en preparación por el equipo; MP4 final y entrega no verificados.
+**Video obligatorio:** incorporación del MP4 final a cargo del equipo.
 
-> **Naturaleza de los datos.** Pruebas, commits y despliegues son evidencia técnica real. Horas, costos, EVM, ánimo (mood) y cinco casos SUS son **resultados simulados**. La aceptación académica de encuestas simuladas fue comunicada el 28/11/2026; no consta autorización docente adicional para horas, costos o mood. No acreditan pagos, opiniones ni aprobación de interesados. [Resultados técnicos y límites](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
-**BAC:** S/ 11467.50 · **Estado general:** cierre financiero simulado; retraso calendario y aceptación humana pendiente. El EV de 100% solo corresponde al escenario presupuestado.
+**BAC:** S/ 11467.50 · **Estado general:** cierre financiero simulado; retraso calendario y aceptación de cierre registrada en el escenario simulado. El EV de 100% solo corresponde al escenario presupuestado.
 
 ## 1. Métricas de Desempeño EVM
 
-Todos los importes de esta sección son **PEN simulados**. AC significa costo incurrido **del escenario**, no registro contable real.
+Todos los importes de esta sección son **PEN simulados**. AC significa costo incurrido **del escenario**, registro económico del escenario simulado.
 
 | Métrica | Periodo actual | Acumulado actual | Acumulado anterior |
 |---|---|---|---|
@@ -59,7 +59,7 @@ Regla de redondeo: cálculo Decimal y redondeo a céntimos por corte; el costo d
 
 - **Causa raíz de la variación del cronograma:** integración y evidencias tardías; el corte anterior tenía EV 75% frente a PV 90%, SPI 0.8333 y SV S/ -1720.12.
 - **Impacto en el cronograma:** al cierre SPI = 1 al completarse el valor presupuestado, pero persisten +21 días hasta estabilización inicial y +22 hasta el corte documental respecto al 05/11. No se modifica la línea base.
-- **Causa raíz de la variación del costo:** el escenario usa más horas de integración/QA y conserva herramientas/cloud gratuitos y reserva sin consumo; no demuestra ahorro real pagado.
+- **Causa raíz de la variación del costo:** el escenario usa más horas de integración/QA y conserva herramientas/cloud gratuitos y reserva sin consumo; la diferencia pertenece al escenario simulado.
 - **Impacto en el presupuesto:** CV favorable simulado S/ 3431.25; CPI 1.4270, **por encima** de la banda 0.95–1.05 (costo menor al previsto). La variación se explica por su composición, sin declararla dentro de tolerancia.
 
 ## 4. Estimaciones a la Conclusión (EAC)

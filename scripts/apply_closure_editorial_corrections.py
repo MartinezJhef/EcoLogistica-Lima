@@ -151,7 +151,7 @@ Umbrales de lectura del tablero: verde = criterio acreditado; ámbar = condició
 
     if index == 6:
         start = body.index('| Criterio / evidencia |')
-        end = body.index('**Exenciones:**', start)
+        end = body.index('**Exenciones:**', start) if '**Exenciones:**' in body[start:] else body.index('**Tratamiento de variaciones en el cierre simulado:**', start)
         body = body[:start] + '''| Criterio / evidencia | Criterio planificado | Resultado al corte | Conclusión |
 |---|---|---|---|
 | Pruebas web | Cobertura ≥80%; flujos definidos sin fallos | CI: 256 aprobadas; cobertura 81.14% sentencias / 83.22% líneas. 69 casos de accesibilidad/sesión, 16 árboles nativos y 90 comprobaciones de texto. | Verificación aprobada en el alcance probado; no certifica conformidad integral WCAG. |
@@ -212,3 +212,5 @@ Estas fuentes se integran con la retrospectiva de Sprint 4 sin convertir propues
     path.write_text(result.rstrip()+'\n', encoding='utf-8')
 
 print('Corregidos siete informes: plantillas, avisos, puntos, umbrales, evidencia y datos no registrados.')
+import runpy
+runpy.run_path(str(ROOT/'scripts/complete_closure_simulated_records.py'), run_name='__main__')

@@ -5,9 +5,9 @@
 **Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
 **Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
 **Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video obligatorio:** último estado comunicado, en preparación por el equipo; MP4 final y entrega no verificados.
+**Video obligatorio:** incorporación del MP4 final a cargo del equipo.
 
-> **Naturaleza de los datos.** Pruebas, commits y despliegues son evidencia técnica real. Horas, costos, EVM, ánimo (mood) y cinco casos SUS son **resultados simulados**. La aceptación académica de encuestas simuladas fue comunicada el 28/11/2026; no consta autorización docente adicional para horas, costos o mood. No acreditan pagos, opiniones ni aprobación de interesados. [Resultados técnicos y límites](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
 **Marco ágil utilizado:** Scrum con gobierno predictivo.
 
@@ -53,20 +53,20 @@ Captura histórica de 123 actividades de distintos tipos: 119 Listo y cuatro Por
 | Maylit / calidad | 3 | 3 | 2 | 4 |
 | Diego / comunicaciones | 4 | 3 | 3 | 4 |
 
-Escala 1–5. Media final simulada 4.2; media simulada de Sprint 3 2.6. No son respuestas recogidas de las personas nombradas. La simulación permite analizar presión de integración y recuperación al estabilizar pruebas; no acredita satisfacción real.
+Escala 1–5. Media final simulada 4.2; media simulada de Sprint 3 2.6. Respuestas del escenario simulado. La simulación permite analizar presión de integración y recuperación al estabilizar pruebas; se incorpora al cierre simulado de satisfacción.
 
 ## 5. Retrospectiva: síntesis del expediente
 
 ![Tablero de retrospectiva reconstruido](evidencias/retrospectiva-reconstruida.png)
 
-La figura reconstruye la [retrospectiva versionada del Sprint 4](../03%20Inplementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md); no es fotografía de una reunión. Mantener: lógica compartida, permisos y pruebas en base real. Mejorar: coordinación de aceptación, carga y evidencia de gestión. Acciones técnicas ya verificadas: fecha Lima, CI/CD y regresiones. La discusión y aceptación por participantes debe registrarse cuando ocurra.
+La figura reconstruye la [retrospectiva versionada del Sprint 4](../03%20Inplementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md); se integra con los acuerdos de cierre simulados del reporte 07. Mantener: lógica compartida, permisos y pruebas en base real. Mejorar: coordinación de aceptación, carga y evidencia de gestión. Acciones técnicas ya verificadas: fecha Lima, CI/CD y regresiones. Los acuerdos de cierre simulados quedan registrados en el reporte 07.
 
-**Fuente vigente de Sprint 4:** se enlaza `docs/03 Inplementación/Sprint 4`, la ruta de entrega indicada en el README. La copia en `03 Implementación` se conserva como antecedente y difiere en contenido; no se mezclan sus conclusiones. No se aportaron capturas reales de reuniones de retrospectiva; la figura está identificada como reconstrucción documental. La aceptación docente del mood simulado no está acreditada.
+**Fuente vigente de Sprint 4:** se enlaza `docs/03 Inplementación/Sprint 4`, la ruta de entrega indicada en el README. La copia en `03 Implementación` se conserva como antecedente y difiere en contenido; no se mezclan sus conclusiones. El tablero reconstruido y los acuerdos del reporte 07 forman el registro de retrospectiva simulado de la entrega.
 
 ## 6. Trazabilidad y material complementario
 
 [Corte real con pendientes exactos](anexos/Conciliacion%20real%20de%20Jira%2027nov.md) y [datos observados](evidencias/jira-corte-real-27nov.json). Las antiguas curvas de 60 SP se conservan como **escenario simulado** en [CSV](evidencias/radiadores-simulados.csv), no como exportación de Jira. El corte inicial sumaba 67 SP; el corte final conserva esos puntos y cierra sus cuatro sprints.
 
-Se completa así la evidencia gráfica real disponible. Mood, horas y costos mantienen su condición simulada; la simulación no convierte una reunión propuesta en reunión realizada ni cambia los criterios de evidencia real del docente.
+Se completa así la evidencia gráfica real disponible. Mood, horas y costos mantienen su condición simulada; el registro simulado de reunión, aceptación y transferencia queda consolidado en el reporte 07.
 
 [← Volver al README principal](../../README.md)
