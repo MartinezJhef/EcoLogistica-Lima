@@ -35,7 +35,8 @@ export async function setupAudit(page:Page,role:string) {
       else if(p.includes('/usuarios'))data=[{usuario_id:'audit-u1',email:'audit@example.test',nombre_completo:'Usuario de prueba',rol:'ADMIN',estado:'ACTIVO',permisos:[],creado_en:'2026-11-27'}];
       await route.fulfill({json:data,headers:{'X-Total-Count':Array.isArray(data)?String(data.length):'1','Access-Control-Expose-Headers':'X-Total-Count'}});
     });
-    await page.route('**/tile.openstreetmap.org/**',route=>route.abort());
+    // Include Leaflet's a/b/c subdomains: layout checks must not wait for public tiles.
+    await page.route(/^https:\/\/(?:[abc]\.)?tile\.openstreetmap\.org\//,route=>route.abort());
     if(role)await page.addInitScript(({role})=>{
       localStorage.setItem('ecologistica_auth_user',JSON.stringify({usuario_id:'audit-user',email:'audit@example.test',nombre_completo:'Auditoría de interfaz',
         rol:role,estado:'ACTIVO',permisos:['ADMIN_USUARIOS','GESTION_FLOTA','GESTION_CONDUCTORES','REGISTRO_PEDIDOS','SEGUIMIENTO_RUTAS','ANALITICA']}));
