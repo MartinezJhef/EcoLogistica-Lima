@@ -19,7 +19,7 @@
 | Código, arquitectura y limpieza | Preparados y verificados | [Frontend](../../../src/frontend), [backend](../../../src/backend), [móvil](../../../src/mobile), [.gitignore](../../../.gitignore), [CI y despliegue de referencia](../evidencias/validacion-auditoria-final-29nov.json). |
 | Trazabilidad y versiones previas | Preparadas | Siete enlaces directos desde el [README](../../../README.md), enlaces de retorno y [matriz de evidencias/versiones](Matriz%20de%20entregables%20y%20evidencias.md). |
 | Sustentación de veinte minutos | Guion preparado; se ejecuta durante la evaluación | [Diez minutos de gestión y diez de demostración](Guia%20de%20sustentacion%20y%20transicion.md). La ejecución futura no se declara realizada. |
-| Video | Preparado y formato verificado | [MP4 de 5:00, Full HD, voz y subtítulos en español](../../05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4); 1 min de pitch + 4 min de demostración. |
+| Video | A cargo del equipo; fuera de este encargo | El usuario lo prepara por separado. Este paquete no lo produce ni acredita su entrega. |
 
 ## Aplicación y evidencia disponible
 
@@ -37,6 +37,6 @@ Horas, costos y mood se presentan como escenarios simulados autorizados por el u
 
 Desde la raíz del repositorio ejecutar `python scripts/verify_closure.py`: comprueba los siete nombres, enlaces, cálculos EVM, procedencia de los datos y evidencias. Para regenerar los resúmenes actuales sin modificar los cortes históricos: `python scripts/finalize_quality_documents.py`.
 
-El ZIP de entrega se obtiene de los archivos versionados, excluyendo entornos y credenciales; se comprueba su integridad antes de entregarlo. Mantener la estructura al extraerlo. El video ya está en la ruta exigida por la consigna; conservar su ubicación al extraer el paquete completo.
+El ZIP de entrega se obtiene de los archivos versionados, excluyendo entornos y credenciales; se comprueba su integridad antes de entregarlo. Mantener la estructura al extraerlo. Después de añadir el video, el equipo debe colocarlo en la ruta exigida por la consigna, sin sustituir documentos o evidencias existentes.
 
 [← Volver al README principal](../../../README.md)

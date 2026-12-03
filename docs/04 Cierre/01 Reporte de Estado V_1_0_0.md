@@ -5,7 +5,7 @@
 **Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
 **Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
 **Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4) · 5:00 · Full HD · voz y subtítulos en español · 02/12/2026.
+**Video obligatorio:** incorporación del MP4 final a cargo del equipo.
 
 > **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
@@ -17,7 +17,7 @@
 
 ## 2. Información de Cronograma
 
-- **Actividades/Hitos planificados pero no completados:** sustentación; video incorporado el 02/12/2026 y aceptación administrativa completada en el cierre simulado.
+- **Actividades/Hitos planificados pero no completados:** sustentación y entrega final del video por el equipo; aceptación administrativa completada en el cierre simulado.
 - **Causa raíz de las desviaciones:** integración tardía de roles, hosting y evidencias; estabilización inicial 26/11, documentos 27/11 y mejoras técnicas 29/11.
 - **Impacto en próximos hitos o en la ruta crítica:** H-05 (05/11) se desplazó a 26/11 (+21 días técnicos) y 27/11 (+22 documentales). La sustentación continúa como último hito, sin holgura aprobada documentada.
 - **Acciones correctivas o preventivas planificadas:** conservar la línea base; QA exige CI y recorrido completo; PM coordina aceptación y ensayo de 10 min de gestión + 10 min de demostración.
@@ -31,7 +31,7 @@
 
 ## 4. Proyección (Look Ahead)
 
-- **Logros/Entregables planificados para el próximo periodo:** presentar informes y demostrar el sistema; video incorporado el 02/12/2026; transferencia y aceptación completadas en el escenario simulado.
+- **Logros/Entregables planificados para el próximo periodo:** presentar informes, demostrar el sistema y entregar el video obligatorio; transferencia y aceptación completadas en el escenario simulado.
 - **Costos planificados para el próximo periodo:** ETC del escenario = S/ 0.00; el escenario de soporte mantiene desembolsos adicionales S/ 0.00.
 
 ## 5. Riesgos, Incidentes y Comentarios

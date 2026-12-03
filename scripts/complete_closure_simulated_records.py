@@ -129,5 +129,3 @@ Se conservan las [retrospectivas del Sprint 4](../03%20Inplementaci%C3%B3n/Sprin
     path.write_text(text.rstrip()+'\n', encoding='utf-8')
 
 print('Registros simulados de cierre, satisfacción, aceptación y transferencia completados en los siete informes.')
-import runpy
-runpy.run_path(str(ROOT/'scripts/register_project_video.py'),run_name='__main__')

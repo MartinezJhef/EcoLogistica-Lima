@@ -18,7 +18,7 @@
 | Reportes visuales y cierre: 04, 05, 06 y 07 | 1 / 3 puntos | RAG, tendencias, burbujas CSI, barras, burnup, burndown, Kanban, flujo, mood y retrospectiva incluidos; interpretación, desempeño híbrido y acciones por categoría. Jira tiene capturas reales y cortes históricos conservados. | Mood y satisfacción son simulados; la retrospectiva gráfica es una reconstrucción identificada. No equivalen a opiniones recogidas o a captura de una reunión. La aceptación de esas fuentes corresponde al docente; una reunión o aprobación no documentada no se declara realizada. |
 | Trazabilidad y versionamiento | 1 / 3 puntos | Siete nombres exactos en `docs/04 Cierre`; enlaces directos desde README y retornos funcionales; versiones anteriores preservadas y conciliadas; validador de enlaces aprobado. | Evidencia documental entregada y comprobable en el repositorio. |
 | Demostración funcional y arquitectura | 4 / 12 puntos | Web/API/móvil separados; exclusión de dependencias, archivos privados y temporales; despliegue y pruebas de integración aprobados; manuales y guía de demostración de diez minutos disponibles. | Las pruebas y el guion no acreditan que la sustentación en vivo ya se realizó durante los diez minutos asignados. Debe ejecutarse en la evaluación. Persisten los límites técnicos descritos abajo. |
-| Video MP4 | 4 / 12 puntos | [MP4 preparado y verificado](../../05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4): 5:00, 1920×1080, voz y subtítulos en español; pitch 1 min + demostración 4 min. | El archivo permite comprobar formato, duración y contenido; la valoración final corresponde al docente. |
+| Video MP4 | 4 / 12 puntos | Excluido por instrucción expresa del usuario; no se produjo ni se presenta como entregado. | La exclusión del encargo no elimina este criterio de la rúbrica docente. Sin una exención del docente, no corresponde acreditarlo. |
 
 ## Comprobaciones técnicas actuales
 
@@ -33,7 +33,7 @@
 
 ## Qué impide afirmar «100 % de la rúbrica»
 
-1. **Video:** [archivo incorporado y verificado](../../05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4) el 02/12/2026. Formato completo; su valoración corresponde al docente.
+1. **Video:** el usuario lo prepara por separado y lo excluyó de este encargo. No se verificó ni se declara entregado desde este paquete. Su evaluación corresponde al docente.
 2. **Procedencia real:** las cinco encuestas SUS simuladas se aceptan para la entrega según la confirmación del usuario de que el ingeniero permite esa modalidad; ya no se consideran un pendiente por ausencia de participantes reales. Se mantienen rotuladas como resultados simulados (77,5). Horas, costos y ánimo conservan sus condiciones de aceptación propias: esta confirmación no se extiende a esos datos.
 3. **Ejecución en vivo:** el cumplimiento del tiempo y la fluidez se verifica durante la sustentación, no mediante un documento que afirme que ya ocurrió.
 4. **Aceptación técnica completa:** faltan la revisión manual integral de accesibilidad y la observación mensual de disponibilidad. La evidencia interna de capacidad no garantiza tiempos de producción con terceros.

@@ -5,7 +5,7 @@
 **Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
 **Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
 **Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4) · 5:00 · Full HD · voz y subtítulos en español · 02/12/2026.
+**Video obligatorio:** incorporación del MP4 final a cargo del equipo.
 
 > **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
@@ -41,7 +41,7 @@ Objetivo: módulos core operativos. Evidencia: pruebas por roles y recorrido cli
 | Disponibilidad | ≥99.5% mensual | Inicial: 239/240, 99.58%; agregado posterior API: 123/128, 96.09%, cobertura horaria 1.57%. | Ninguna ventana equivale a SLA mensual. |
 | Impacto ambiental | −22% CO₂; hasta 25% según objetivo de planificación | CO₂/costos estimados con factores simulados e instantáneas históricas. | No hay piloto causal ni reducción física medida. |
 
-**Tratamiento de variaciones en el cierre simulado:** aceptación con observaciones de SUS, latencia, disponibilidad y accesibilidad; las metas y mediciones se conservan. El video es requisito obligatorio de evaluación; MP4 de cinco minutos incorporado el 02/12/2026, con formato y reproducción verificados.
+**Tratamiento de variaciones en el cierre simulado:** aceptación con observaciones de SUS, latencia, disponibilidad y accesibilidad; las metas y mediciones se conservan. El video es requisito obligatorio de evaluación; último estado comunicado: en preparación. No se verificó el MP4 final ni su entrega.
 
 Fuentes de las métricas actuales: [CI y despliegue de calidad](evidencias/validacion-auditoria-final-29nov.json) y [mediciones de calidad y continuidad](anexos/Validaciones%20de%20calidad%20y%20continuidad%2027nov.md). Fuentes del corte previo: [registro de validación técnica](evidencias/validacion-tecnica.json), [análisis Playwright y latencia](../03%20Implementaci%C3%B3n/Sprint%204/03%20Analisis%20PlayWrigth%20V_1_0_0.md), [monitoreo real original](../03%20Implementaci%C3%B3n/Sprint%204/evidencias/monitoreo-real-2h.json) y [anexo SUS simulado](../03%20Implementaci%C3%B3n/Sprint%204/08%20Anexo%20SUS%20simulado%20V_1_0_0.md).
 
@@ -104,6 +104,6 @@ Promedio simulado = (4 + 4 + 5 + 4 + 4) / 5 = **4.2/5**. Se prioriza simplificar
 
 **Cierre administrativo — registro simulado:** aceptación con observaciones completada; registro de 1220 horas conciliado con AC S/ 8036.25; inventario de contratos pagados: 0; desembolsos externos: S/ 0.00. Se archivan versiones y responsables. Las observaciones operativas se transfieren al soporte sin alterar los resultados técnicos medidos.
 
-**Resultado del cierre simulado:** siete informes y transferencia completados; mejoras operativas incorporadas al seguimiento. El video obligatorio está incorporado y enlazado en el encabezado. [Acuerdos y responsables](07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) · [Guía de sustentación y transición](anexos/Guia%20de%20sustentacion%20y%20transicion.md).
+**Resultado del cierre simulado:** siete informes y transferencia completados; mejoras operativas incorporadas al seguimiento. El equipo incorpora el video obligatorio por separado. [Acuerdos y responsables](07%20Reporte%20Final%20de%20Lecciones%20Aprendidas%20V_1_0_0.md) · [Guía de sustentación y transición](anexos/Guia%20de%20sustentacion%20y%20transicion.md).
 
 [← Volver al README principal](../../README.md)
