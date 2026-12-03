@@ -19,7 +19,7 @@
 | Código, arquitectura y limpieza | Preparados y verificados | [Frontend](../../../src/frontend), [backend](../../../src/backend), [móvil](../../../src/mobile), [.gitignore](../../../.gitignore), [CI y despliegue de referencia](../evidencias/validacion-auditoria-final-29nov.json). |
 | Trazabilidad y versiones previas | Preparadas | Siete enlaces directos desde el [README](../../../README.md), enlaces de retorno y [matriz de evidencias/versiones](Matriz%20de%20entregables%20y%20evidencias.md). |
 | Sustentación de veinte minutos | Guion preparado; se ejecuta durante la evaluación | [Diez minutos de gestión y diez de demostración](Guia%20de%20sustentacion%20y%20transicion.md). La ejecución futura no se declara realizada. |
-| Video | Preparado y formato verificado | [MP4 de 4:59, Full HD, voz en español y cámara](../../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4); 1 min de pitch + 4 min de demostración. |
+| Video | Preparado y formato verificado | [Video final MP4 — 4:59](../../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4); 1 min de pitch + 4 min de demostración. |
 
 ## Aplicación y evidencia disponible
 
