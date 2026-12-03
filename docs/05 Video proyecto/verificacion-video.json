@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "date": "2026-12-03",
+  "file": "EcoLogistica_Video_Final.mp4",
+  "duration_seconds": 298.84000000000003,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "video_codec": "H264",
+  "audio_codec": "AAC",
+  "bytes": 28227019,
+  "sha256": "f068405de2085619b9b91b21e877c32de3ef9733808657edbd3e3e445fa9f693",
+  "pitch_seconds": 59.72,
+  "demonstration_seconds": 239.12,
+  "contents": "Elevator pitch, demostración del sistema y exposición final con voz, cámara y puntero ilustrativo",
+  "scope": "Formato y decodificación verificados; video final autorizado para publicación el 03/12/2026."
+}

@@ -5,7 +5,7 @@
 **Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
 **Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
 **Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video obligatorio:** incorporación del MP4 final a cargo del equipo.
+**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4) · 4:59 · Full HD · voz en español y cámara · 03/12/2026.
 
 > **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
@@ -32,7 +32,7 @@ Umbrales de lectura del tablero: verde = criterio acreditado; ámbar = condició
 | Disponibilidad | Híbrido | 🟡 Ámbar | Verde: ≥99.5% mensual acreditado; ámbar: muestreo insuficiente; rojo: incumplimiento mensual demostrado. Corte inicial 239/240 (99.58%); corte posterior API 123/128 (96.09%); no SLA mensual. |
 | Latencia | Híbrido | 🔴 Rojo | Verde: todas las operaciones evaluadas <500 ms; ámbar: cobertura parcial sin excedencias; rojo: excedencia observada. Resumen máximo 500.91 ms y login sobre meta; salud API p95 1251.58 ms en el agregado posterior. |
 | Documentos y transición | Predictivo | 🟢 Verde (cierre simulado) | Verde: siete informes, enlaces, aceptación y transferencia registrados; ámbar: registro incompleto; rojo: entregable faltante. Cierre administrativo simulado del 29/11; guías y paquete disponibles. |
-| Video del proyecto | Predictivo | 🔴 Rojo (entrega no verificada) | Verde: MP4 de ~5 min en `docs/05 Video proyecto`, con ambos segmentos; ámbar: archivo existente en revisión; rojo: archivo final no verificado. Último estado comunicado: en preparación por el equipo. |
+| Video del proyecto | Predictivo | 🟢 Verde (formato verificado) | MP4 de 4:59 en `docs/05 Video proyecto`, Full HD, audio en español y subtítulos. Incluye 1 min de pitch y 4 min de demostración. Evaluación de contenido a cargo del docente. |
 
 ## 3. Gráficos de Desempeño Predictivo y Ágil
 
