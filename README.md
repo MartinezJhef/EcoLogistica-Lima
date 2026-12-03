@@ -21,7 +21,7 @@
 
 ## Cierre del proyecto - entrega documental, 27/11/2026
 
-La aplicación web/API y móvil cuentan con verificación técnica. Los siguientes documentos distinguen esas pruebas de las **horas, costos, EVM y ánimo simulados** autorizados para el cierre. El estado técnico no equivale a aceptación administrativa ni satisfacción de usuarios reales. El video está excluido de este encargo y no se presenta como entregado.
+La aplicación web/API y móvil cuentan con verificación técnica. Los siguientes documentos distinguen esas pruebas de las **horas, costos, EVM y ánimo simulados** autorizados para el cierre. El estado técnico no equivale a aceptación administrativa ni satisfacción de usuarios reales. [Video de demostración: 5 minutos, voz y subtítulos en español](docs/05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4).
 
 1. [01 Reporte de Estado V_1_0_0](docs/04%20Cierre/01%20Reporte%20de%20Estado%20V_1_0_0.md)
 2. [02 Reporte de Variación V_1_0_0](docs/04%20Cierre/02%20Reporte%20de%20Variaci%C3%B3n%20V_1_0_0.md)
@@ -474,4 +474,4 @@ Universidad Continental · 2026
 
 Versión funcional `3cdcdf2c160ea52917da06a1f54870cf0148d727`: **256 pruebas unitarias web, 113 backend locales y 81 recorridos de navegador aprobados**. Se añaden 90 comprobaciones de texto ampliado/espaciado. Lectura del reporte histórico mediante HTML estructurado, extensión de sesión vigente con una acción, selección de clientes con teclado y descripción textual de zonas del mapa. CI, PostGIS, Android y despliegue verificados.
 
-Los Sprints 1–4 están cerrados: diez historias, 67 SP y 99 subtareas terminadas. ANA-26 conserva la revisión integral de conformidad pendiente; los resultados de pruebas se entregan con su alcance. No se acredita SLA mensual ni respuesta siempre inferior a 500 ms. Cinco encuestas SUS simuladas permitidas según el usuario, media 77,5. Horas, costos y mood identificados como simulados. El video está a cargo del equipo y queda excluido de esta entrega.
+Los Sprints 1–4 están cerrados: diez historias, 67 SP y 99 subtareas terminadas. ANA-26 conserva la revisión integral de conformidad pendiente; los resultados de pruebas se entregan con su alcance. No se acredita SLA mensual ni respuesta siempre inferior a 500 ms. Cinco encuestas SUS simuladas permitidas según el usuario, media 77,5. Horas, costos y mood identificados como simulados. [Video de demostración: 5 minutos, voz y subtítulos en español](docs/05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4).

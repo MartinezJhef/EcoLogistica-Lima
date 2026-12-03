@@ -1,0 +1,21 @@
+{
+  "result": "PASS",
+  "recorded_on": "2026-12-02",
+  "duration_seconds": 300.04,
+  "resolution": "1920x1080",
+  "fps": 25,
+  "video_codec": "H264",
+  "audio_codec": "AAC",
+  "narration": "Voz sintética en español de Perú",
+  "subtitles": "Integrados en video y SRT adjunto",
+  "mean_volume_db": -21.0,
+  "peak_volume_db": -3.5,
+  "bytes": 13576528,
+  "sha256": "da28c4db6754623b442e0ad97f0c14ace887836d40d50c7beded8c4deeccb80c",
+  "pitch_seconds": 60,
+  "application_demo_seconds": 240,
+  "source": "Captura de la aplicación publicada con registros de prueba existentes; sin envío de formularios de cambios",
+  "application_chapters_recorded": 10,
+  "downloaded_pdf_valid": true,
+  "decoding_errors": false
+}

@@ -5,7 +5,7 @@
 **Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
 **Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
 **Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video obligatorio:** incorporación del MP4 final a cargo del equipo.
+**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_demostracion_funcional.mp4) · 5:00 · Full HD · voz y subtítulos en español · 02/12/2026.
 
 > **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
 
@@ -60,6 +60,6 @@ Estas fuentes se integran con la retrospectiva de Sprint 4 sin convertir propues
 
 **Reconocimiento simulado:** el equipo destaca la integración web/API/móvil, la conservación de reportes históricos y las regresiones de permisos. Mood final 4/4/5/4/4, media 4.2/5. Se acuerda distribuir infraestructura, registrar esfuerzo desde el primer sprint y reservar margen para integración.
 
-Se conservan las [retrospectivas del Sprint 4](../03%20Inplementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) y el [registro de riesgos](../02%20Planificaci%C3%B3n/03%20Registro%20de%20riesgos%20V_1_0_0.md) como antecedentes del cierre simulado. La incorporación del video queda a cargo del equipo.
+Se conservan las [retrospectivas del Sprint 4](../03%20Inplementaci%C3%B3n/Sprint%204/02%20Retrospectiva%20del%20Sprint%20V_1_0_0.md) y el [registro de riesgos](../02%20Planificaci%C3%B3n/03%20Registro%20de%20riesgos%20V_1_0_0.md) como antecedentes del cierre simulado. El video obligatorio está incorporado y enlazado en el encabezado.
 
 [← Volver al README principal](../../README.md)
