@@ -1,13 +1,21 @@
 [← Volver al README principal](../../README.md)
 
-# Reporte de Variación (Variance Report)
+# 0.2 Reporte de Variación (Variance Report)
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
-**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
-**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4) · 4:59.
+---
 
-> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+## Información del documento
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Nombre del Proyecto** | EcoLogistica-Lima: Plataforma Web y Móvil para la Gestión y Optimización de Logística Verde Urbana |
+| **Código del Proyecto** | PFA-ECOLIMA-2026 |
+| **Fecha de corte** | 27/11/2026 |
+| **Última actualización técnica** | 29/11/2026 |
+| **Versión** | 1.0.0 |
+
+---
+
 
 ## 1. Variación de Cronograma
 
@@ -56,9 +64,6 @@ Cobertura extraída del [CI aprobado de la versión `3cdcdf2`](https://github.co
 | Disponibilidad ≥99.5% | 239/240 muestras en dos horas: 99.58%. | Cumplimiento muestral, no certificación mensual ni operación continua. | Soporte amplía monitoreo y registra interrupciones. |
 | Reducción ambiental -22% / hasta 25% | Hay cálculo de CO₂ estimado y pruebas con parámetros simulados. | No existe piloto causal ni línea base de emisiones físicas verificadas. | PO valida factores y diseña comparación de rutas reales. |
 
-### Control de cambios
-
-La consolidación no rebaja metas ni declara exenciones aceptadas. Se conservan las versiones originales, acta/presupuesto/stack V_1_1_0 y backlog V_1_2_0 (58 → 60 → 67 SP), con fuentes e historial. El video es obligatorio; MP4 de cinco minutos incorporado el 03/12/2026, con voz en español y cámara.
 
 ---
 

@@ -1,15 +1,19 @@
 [← Volver al README principal](../../README.md)
 
-# Reporte Final de Lecciones Aprendidas (Final Lessons Learned Report)
+# 07. Reporte Final de Lecciones Aprendidas (Final Lessons Learned Report)
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
-**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
-**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4) · 4:59.
+---
 
-> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+## Información del documento
 
-**Fecha de Reunión de Cierre (simulada):** 29/11/2026. **Participantes:** Zayuri, Jheferson, Angela, Maylit y Diego. **Corte financiero:** 27/11/2026.
+| Campo | Detalle |
+| :--- | :--- |
+| **Nombre del Proyecto** | EcoLogistica-Lima: Plataforma Web y Móvil para la Gestión y Optimización de Logística Verde Urbana |
+| **Código del Proyecto** | PFA-ECOLIMA-2026 |
+| **Fecha de Reunión de Cierre** | 29/11/2026 |
+| **Versión** | 1.0.0 |
+
+---
 
 ## 1. Matriz Consolidada de Aprendizajes
 

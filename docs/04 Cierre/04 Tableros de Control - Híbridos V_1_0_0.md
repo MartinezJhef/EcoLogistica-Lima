@@ -1,21 +1,25 @@
 [← Volver al README principal](../../README.md)
 
-# Tableros de Control Híbridos (Hybrid Dashboards)
+# 04. Tableros de Control Híbridos (Hybrid Dashboards)
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
-**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
-**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4) · 4:59.
+---
 
-> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+## Información del documento
 
-**Frecuencia de actualización:** técnica por integración/despliegue; gestión al cierre de cada sprint. No es un tablero en tiempo real.
+| Campo | Detalle |
+| :--- | :--- |
+| **Nombre del Proyecto** | EcoLogistica-Lima: Plataforma Web y Móvil para la Gestión y Optimización de Logística Verde Urbana |
+| **Código del Proyecto** | PFA-ECOLIMA-2026 |
+| **Frecuencia de actualización** | técnica por integración/despliegue; gestión al cierre de cada sprint |
+| **Versión** | 1.0.0 |
+
+---
 
 ## 1. Justificación de Métricas (Principio Less is More)
 
-PM y docente necesitan saber qué se entrega, cuánto se desvía y qué falta para aceptar. Desarrollo y QA necesitan defectos, flujo de revisión y resultados reproducibles. Se muestran cuatro familias: alcance/entrega, calendario/costo, calidad operativa y aceptación. No se incorporan métricas de vanidad ni se deduce productividad de commits.
+- **Necesidades de los interesados:** El Project Manager (PM) y el docente necesitan visualizar los entregables realizados, las desviaciones del cronograma y los aspectos pendientes para la aceptación del proyecto. Por otro lado, el equipo de desarrollo y QA requieren información sobre defectos, revisiones, integración y resultados de las pruebas para verificar la calidad técnica del producto.
 
-Colores con redundancia textual: VERDE = evidencia técnica aprobada; ÁMBAR = condición/estimación; ROJO = evidencia real requerida ausente. Las tablas conservan valores, unidades y fuentes aunque la imagen se vea en escala de grises. Las figuras son PNG legibles y SVG vectoriales, sin depender de hover ni conexión.
+- **Criterios de selección de KPIs:** Se seleccionaron indicadores relevantes agrupados en cuatro categorías: alcance y entrega, calendario y costo, calidad operativa y aceptación. Se priorizan métricas verificables, con valores, unidades y fuentes identificables, que permitan evaluar el avance y detectar desviaciones. Se excluyen métricas de vanidad y no se considera la cantidad de commits como una medida de productividad. Asimismo, se utiliza un sistema de semáforo: VERDE para evidencia técnica aprobada, ÁMBAR para condiciones o estimaciones y ROJO para evidencia real pendiente o ausente.
 
 ## 2. Tabla Semáforo (RAG Chart) por Componente
 
@@ -62,9 +66,6 @@ CSI se define aquí como **Cost-Schedule Index = CPI × SPI**, no índice de sat
 
 Interpretación: 100% de PV/EV del escenario y 70.08% del BAC valorizado como AC. Se prefieren barras a medidores circulares porque permiten comparar directamente los tres valores. Un 100% modelado no convierte la evaluación humana en completada.
 
-## 4. Acciones activadas por el tablero
-
-En el cierre simulado, PM registra aceptación y desviación de fecha; QA conserva pruebas; liderazgo técnico recibe hosting y latencia; producto prioriza las mejoras del SUS; comunicaciones entrega las guías. Responsables y seguimiento figuran en el reporte 07.
 
 ---
 

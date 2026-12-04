@@ -1,15 +1,20 @@
 [← Volver al README principal](../../README.md)
 
-# Reporte Final del Proyecto (Final Project Report)
+# 06. Reporte Final del Proyecto (Final Project Report)
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
-**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
-**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4) · 4:59.
+---
 
-> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+## Información del documento
 
-**Fecha de cierre documental:** 27/11/2026. **Estado del cierre simulado:** entrega aceptada con observaciones técnicas y transferencia completada.
+| Campo | Detalle |
+| :--- | :--- |
+| **Nombre del Proyecto** | EcoLogistica-Lima: Plataforma Web y Móvil para la Gestión y Optimización de Logística Verde Urbana |
+| **Código del Proyecto** | PFA-ECOLIMA-2026 |
+| **Fecha de cierre** | 29/11/2026 |
+| **Versión** | 1.0.0 |
+
+---
+
 
 ## 1. Descripción General del Proyecto
 

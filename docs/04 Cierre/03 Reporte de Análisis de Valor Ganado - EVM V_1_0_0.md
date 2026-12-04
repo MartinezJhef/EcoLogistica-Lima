@@ -1,15 +1,20 @@
 [← Volver al README principal](../../README.md)
 
-# Reporte de Análisis de Valor Ganado - EVM
+# 03. Reporte de Análisis de Valor Ganado - EVM
 
-**Proyecto:** EcoLogística Lima · **Código:** PFA-ECOLIMA-2026 · **Versión:** 1.0.0
-**Fecha de corte:** 27/11/2026 · **Última actualización técnica:** 29/11/2026 (versión `3cdcdf2`).
-**Periodo reportado:** 31/10–27/11/2026 · **Corte anterior:** 30/10/2026.
-**Video:** [Demostración funcional MP4](../05%20Video%20proyecto/EcoLogistica_Video_Final.mp4) · 4:59.
+---
 
-> **Naturaleza de los datos.** Pruebas, commits, despliegues y mediciones técnicas conservan sus resultados observados. Los registros de gestión —horas, costos, EVM, mood, SUS, satisfacción, reunión de cierre, aceptación y transferencia— son **simulados**. [Resultados técnicos](anexos/Validacion%20final%20de%20interfaces%2029nov.md).
+## Información del documento
 
-**BAC:** S/ 11467.50 · **Estado general:** cierre financiero simulado; retraso calendario y aceptación de cierre registrada en el escenario simulado. El EV de 100% solo corresponde al escenario presupuestado.
+| Campo | Detalle |
+| :--- | :--- |
+| **Nombre del Proyecto** | EcoLogistica-Lima: Plataforma Web y Móvil para la Gestión y Optimización de Logística Verde Urbana |
+| **Código del Proyecto** | PFA-ECOLIMA-2026 |
+| **Versión** | 1.0.0 |
+
+---
+
+**Proyecto:** EcoLogística Lima · **Presupuesto hasta la Conclusión (BAC):** S/ 11467.50 · **Estado general:** cierre financiero simulado; retraso calendario y aceptación de cierre registrada en el escenario simulado. El EV de 100% solo corresponde al escenario presupuestado.
 
 ## 1. Métricas de Desempeño EVM
 
@@ -17,13 +22,13 @@ Todos los importes de esta sección son **PEN simulados**. AC significa costo in
 
 | Métrica | Periodo actual | Acumulado actual | Acumulado anterior |
 |---|---|---|---|
-| PV | 1146.75 | 11467.50 | 10320.75 |
-| EV | 2866.87 | 11467.50 | 8600.63 |
-| AC | 2108.44 | 8036.25 | 5927.81 |
-| SV | 1720.12 | 0.00 | -1720.12 |
-| CV | 758.43 | 3431.25 | 2672.82 |
-| SPI | 2.5000 | 1.0000 | 0.8333 |
-| CPI | 1.3597 | 1.4270 | 1.4509 |
+| Valor Planificado (PV) | 1146.75 | 11467.50 | 10320.75 |
+| Valor Ganado (EV) | 2866.87 | 11467.50 | 8600.63 |
+| Costo Real (AC) | 2108.44 | 8036.25 | 5927.81 |
+| Variación del Cronograma (SV = EV - PV) | 1720.12 | 0.00 | -1720.12 |
+| Variación del Costo (CV = EV - AC) | 758.43 | 3431.25 | 2672.82 |
+| Índice de Desempeño del Cronograma (SPI = EV / PV) | 2.5000 | 1.0000 | 0.8333 |
+| Índice de Desempeño del Costo (CPI = EV / AC) | 1.3597 | 1.4270 | 1.4509 |
 
 Periodo actual = acumulado 27/11 − acumulado 30/10 para PV, EV y AC. Los índices se calculan desde los importes de cada columna; **no se restan índices**. SV y CV se expresan en PEN, no en días.
 
@@ -78,9 +83,6 @@ VAC = BAC − EAC = S/ 3431.25. TCPI sobre BAC no se utiliza al no existir traba
 
 ![Tendencia EVM simulada](evidencias/evm-tendencia.png)
 
-## 5. Verificación
-
-`python scripts/build_closure_figures.py` regenera datos y figuras; `python scripts/verify_closure.py` verifica fórmulas, sumas, enlaces y marcadores. El modelo financiero conserva explícitamente su condición simulada.
 
 ---
 
